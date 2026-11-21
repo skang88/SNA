@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>재난관리연구방법론 | Chapter 15. 동일본 대지진 이후 잔류할 것인가 이주할 것인가: 네트워크의 역할</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mermaid JS for diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof mermaid !== 'undefined') {
+        try {
+          mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Sans KR, Inter, sans-serif',
+            flowchart: {
+              useMaxWidth: false,
+              htmlLabels: true,
+              curve: 'basis'
+            }
+          });
+        } catch(e) {
+          console.warn('Mermaid initialization deferred:', e);
+        }
+      }
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c31;
+      --bg-sidebar: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #26354d;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: #334155;
+      --sidebar-border: #1e293b;
+      --sidebar-width: 320px;
+      --glass-bg: rgba(19, 28, 49, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --accent-primary: #0284c7;
+      --accent-secondary: #6366f1;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-purple: #9333ea;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --border-color: #e2e8f0;
+      --sidebar-border: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+    /* SIDEBAR */
+    #sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--sidebar-border);
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--sidebar-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 100%);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .sidebar-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .sidebar-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .sidebar-search { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--sidebar-border); }
+    .search-input-wrapper { position: relative; display: flex; align-items: center; }
+    .search-input-wrapper i { position: absolute; left: 0.75rem; color: var(--text-dim); pointer-events: none; width: 16px; height: 16px; }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem 0.45rem 2.2rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 1rem 0.75rem; }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      margin-bottom: 0.15rem;
+    }
+    .nav-item:hover { color: var(--text-main); background-color: var(--bg-card); transform: translateX(3px); }
+    .nav-item.active {
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      font-weight: 600;
+      border-left: 3px solid var(--accent-primary);
+    }
+    .nav-item i { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .theme-toggle-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-primary); }
+
+    /* MAIN CONTENT */
+    #main-wrapper { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--accent-primary); text-decoration: none; }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .action-btn:hover { border-color: var(--accent-primary); background: var(--bg-card-hover); color: var(--accent-primary); }
+    .action-btn.primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; }
+    .action-btn.primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+
+    .progress-bar-container { position: fixed; top: 0; left: var(--sidebar-width); right: 0; height: 3px; background: transparent; z-index: 101; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); transition: width 0.1s ease; }
+
+    .content-container { max-width: 1080px; margin: 0 auto; padding: 3rem 2.5rem 6rem; width: 100%; }
+
+    /* Hero Section */
+    .chapter-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .chapter-hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .chapter-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .hero-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tag-chapter { background: rgba(56, 189, 248, 0.15); color: var(--accent-primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-category { background: rgba(129, 140, 248, 0.15); color: var(--accent-secondary); border: 1px solid rgba(129, 140, 248, 0.3); }
+    .tag-academic { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .hero-title-ko { font-family: 'Outfit', 'Noto Sans KR', sans-serif; font-size: 2.1rem; font-weight: 800; color: var(--text-main); line-height: 1.35; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero-title-en { font-family: 'Inter', sans-serif; font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.75rem; font-weight: 400; }
+
+    .author-card { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; }
+    .author-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); }
+    .author-item strong { color: var(--text-main); }
+
+    /* Section Styling */
+    .content-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border-color); }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem; font-weight: 800; color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); box-shadow: 0 2px 6px rgba(56, 189, 248, 0.3);
+    }
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .sub-section-title { font-size: 1.2rem; font-weight: 700; color: var(--accent-primary); margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .sub-section-title::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent-primary); border-radius: 2px; }
+
+    /* Card Panels */
+    .info-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .info-card:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: var(--shadow-md); }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+
+    /* Alerts */
+    .alert-box { border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 4px solid; background: var(--bg-card); display: flex; gap: 1rem; align-items: flex-start; }
+    .alert-box.info { border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.08); }
+    .alert-box.success { border-color: var(--accent-emerald); background: rgba(52, 211, 153, 0.08); }
+    .alert-box.warning { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.08); }
+    .alert-box.danger { border-color: var(--accent-rose); background: rgba(251, 113, 133, 0.08); }
+    .alert-icon { flex-shrink: 0; margin-top: 0.2rem; }
+    .alert-content { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
+    .alert-content strong.alert-title { display: block; margin-bottom: 0.35rem; font-size: 0.98rem; }
+
+    /* Equation Box */
+    .equation-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-secondary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tables */
+    .table-container { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    th { background: rgba(56, 189, 248, 0.1); color: var(--accent-primary); font-weight: 700; padding: 0.85rem 1rem; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-main); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .highlight-cell { background: rgba(56, 189, 248, 0.08); font-weight: 600; color: var(--accent-primary); }
+
+    /* Figures & Images */
+    .figure-container { margin: 2rem 0; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+    .figure-img { max-width: 100%; height: auto; border-radius: var(--radius-sm); cursor: zoom-in; transition: var(--transition); box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: #ffffff; }
+    .figure-img:hover { transform: scale(1.01); }
+    .figure-caption { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Mermaid diagrams */
+    .mermaid-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; overflow-x: auto; text-align: center; }
+
+    /* Footnotes */
+    .footnotes-card { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted); }
+    .footnotes-card ol { padding-left: 1.5rem; }
+    .footnotes-card li { margin-bottom: 0.5rem; line-height: 1.6; }
+
+    /* Modal for Image Zoom */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; cursor: zoom-out; }
+    .modal img { max-width: 90vw; max-height: 90vh; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); border: 1px solid var(--border-color); background: #ffffff; }
+
+    /* Search Highlight */
+    mark.search-hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main-wrapper { margin-left: 0; }
+      .progress-bar-container { left: 0; }
+      .mobile-menu-btn { display: inline-flex !important; }
+    }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); cursor: pointer; padding: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-badge"><i data-lucide="network"></i> SNA Academic Sub-Note</div>
+      <div class="sidebar-title">재난관리연구방법론</div>
+      <div class="sidebar-subtitle">Chapter 15 정밀 학술 분석</div>
+    </div>
+
+    <div class="sidebar-search">
+      <div class="search-input-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="본문 키워드 필터링...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-title">목차 (Table of Contents)</div>
+      <a href="#sec-01" class="nav-item active"><i data-lucide="book-open"></i> 1. 서론 및 연구 배경</a>
+      <a href="#sec-02" class="nav-item"><i data-lucide="compass"></i> 2. 이론적 프레임워크</a>
+      <a href="#sec-03" class="nav-item"><i data-lucide="calculator"></i> 3. 장소특수적 자본 모형·표본</a>
+      <a href="#sec-04" class="nav-item"><i data-lucide="bar-chart-3"></i> 4. 실증 분석 결과 (Tables 15.1–15.4)</a>
+      <a href="#sec-05" class="nav-item"><i data-lucide="bookmark"></i> 5. 결론 및 원문 각주 (1~11)</a>
+      <a href="#sec-06" class="nav-item"><i data-lucide="file-text"></i> 6. 박사학위 선행연구 9단계</a>
+      <a href="#sec-07" class="nav-item"><i data-lucide="shield-alert"></i> 7. 현장 적용 KPI 및 Q방법론</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="theme-toggle"><i data-lucide="moon" id="theme-icon"></i> 테마 전환</button>
+      <a href="../translation/index.html" class="action-btn" title="대역 리더로 이동"><i data-lucide="languages"></i> 대역본</a>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper">
+    <header class="top-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">
+          <a href="../translation/index.html">SNA 교재</a>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span>Chapter 15</span>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span style="color:var(--text-main); font-weight:600;">동일본 대지진과 이주 네트워크</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="chapter11_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.11 캔터베리</a>
+        <a href="../translation/index.html" class="action-btn primary"><i data-lucide="book-marked"></i> 대역 리더 보기</a>
+      </div>
+    </header>
+
+    <div class="content-container">
+      <!-- CHAPTER HERO -->
+      <section class="chapter-hero">
+        <div class="hero-meta-row">
+          <span class="hero-tag tag-chapter">Chapter 15</span>
+          <span class="hero-tag tag-category">2011 동일본 대지진 &amp; 노다촌</span>
+          <span class="hero-tag tag-academic">장소특수적 자본 &amp; 로짓 분석</span>
+        </div>
+        <h1 class="hero-title-ko">동일본 대지진 이후 잔류할 것인가 이주할 것인가: 네트워크의 역할</h1>
+        <div class="hero-title-en">Stay or Relocate: The Roles of Networks After the Great East Japan Earthquake</div>
+        
+        <div class="author-card">
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Young-Jun Lee</strong> (Hirosaki University)</span></div>
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Hiroaki Sugiura</strong> (Aichi University)</span></div>
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Ingrida Gečienė</strong> (Lithuanian Social Research Centre)</span></div>
+          <div class="author-item"><i data-lucide="book"></i><span>Elsevier (2017), pp. 223–238</span></div>
+          <div class="author-item"><i data-lucide="link"></i><span>DOI: 10.1016/B978-0-12-805196-2.00015-7</span></div>
+        </div>
+      </section>
+
+      <main id="mainContent">
+
+        <!-- SECTION 1 -->
+        <section id="sec-01" class="content-section">
+          <div class="section-header">
+            <div class="section-num">01</div>
+            <h2 class="section-title">서론 및 연구 배경 (Introduction, pp. 223–225)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="info"></i> 동일본 대지진의 충격과 농어촌 인구 유출 가속화</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>대지진 피해 규모</strong>: 2011년 3월 동일본 대지진으로 일본에서 <strong>15,883명 사망</strong>, <strong>2,671명 실종</strong> 발생(부흥청, 2013년 6월).</li>
+              <li><strong>대규모 실향</strong>: 최대 피해 3개 현(이와테·미야기·후쿠시마)에서 재난 후 1년 내 <strong>131,000명 이상</strong>이 타 현으로 이주하였고, 해안 인구의 약 <strong>10%</strong>가 실향함.</li>
+              <li><strong>기존 과소화의 악화</strong>: 연구 대상인 이와테현 노다촌(Noda village)은 1970년대부터 연평균 약 <strong>0.9%</strong>씩 인구가 감소해 왔으며(1990년 5,285명 → 2014년 4,494명), 대지진이 발생한 2011년에는 전체 인구의 순계 <strong>2.3%</strong>가 마을 밖으로 순전출됨.</li>
+              <li><strong>청년층 유출 심화</strong>: 2013년 일본 총무성 통계국 보고에 따르면, 피해 3개 현 순유출 인구의 <strong>55%가 29세 이하 청년층</strong>으로 지역 재건을 가로막고 있음.</li>
+            </ul>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-46.png" alt="The maps of Japan and Noda village, Iwate prefecture" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>FIGURE 15.1</strong> 일본 지도 및 이와테현 노다촌(Noda village) 위치 지도.</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-47.png" alt="The net out-migration from Noda village, Iwate prefecture" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>FIGURE 15.2</strong> 이와테현 노다촌의 순전출률 추이 (출처: Iwate Prefecture Report on Internal Migration).</div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="briefcase"></i> 지역 간 임금 격차·노동시장 선행연구 및 본 연구의 초점</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>Shioji (2001)</strong>: 이주자의 인적자본이 잔류자보다 높다는 '구성효과'가 있을 때 저소득→고소득 지역 이주가 지역 간 소득 수렴에 기여하는 정도가 느리고 작음을 규명.</li>
+              <li><strong>Ohta (2005)</strong>: 저학력 청년 일자리가 부족한 지역에서 청년 실업률이 높고 타지 이주가 빈번함을 보이며 지역 특성을 반영한 노동시장 정책을 강조.</li>
+              <li><strong>Abe &amp; Tamada (2007)</strong>: 1990~2007년 저학력 일본 남성 고용률 하락을 분석하고, 1990년대(저임금 지역 임금 상승)와 2000년대(고임금 지역 임금 상승)의 상이한 임금 성장 패턴을 보고.</li>
+              <li><strong>본 연구의 목표</strong>: 노다촌 설문조사 자료를 바탕으로 지진 후 주민들의 <strong>'이주 의향(intention to relocate)'</strong>을 결정하는 요인과 사회연결망의 역할을 규명함.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-02" class="content-section">
+          <div class="section-header">
+            <div class="section-num">02</div>
+            <h2 class="section-title">이론적 프레임워크 (Theoretical Framework, pp. 226–230)</h2>
+          </div>
+
+          <h3 class="sub-section-title">1. 평상시 이주 의사결정 이론의 진화</h3>
+          <div class="info-card">
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>신고전파 이론 (Neoclassical Theory)</strong>: 임금 격차·거리·실업률 등 비용-편익 비교(Sjaastad, 1962), 보상임금가설(Harris &amp; Todaro, 1970), 지역 어메니티 헤도닉 모형(Rosen, 1974; Roback, 1982; Clark &amp; Cosgrave, 1991). 그러나 이주자를 가구·공동체에서 분리된 원자적 효용극대화 개인으로만 환원하고 빈곤층의 비이주 현상을 설명하지 못함(Kurekova, 2011; De Haas, 2010; Faist, 2000).</li>
+              <li><strong>근대화 이론 (Modernization Theory)</strong>: 도농 연속체(Redfield, 1941)에서 출발해 배출 요인(Push)과 흡인 요인(Pull)을 대비(Brettell, 2008). 지배적 결정요인을 가려내지 못하는 한계 존재.</li>
+              <li><strong>네트워크 매개 이주 이론 (Network-Mediated Migration)</strong>: 임금 격차나 정책 유인이 사라져도 이주가 지속되는 이유를 설명. 각 이주 행위가 후속 이주자의 비용을 낮춰 사회구조를 스스로 재생산함(Wilson, 1994). 분석 단위를 개인에서 <strong>가구·사회연결망</strong>으로 확장하고, 네트워크 내 정보·자금·주거·일자리 지원뿐 아니라 갈등과 불평등까지 포착함(Brettell, 2008; Poros, 2011; Dolfin &amp; Genicot, 2010).</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-section-title">2. 재난 유발 실향과 사회연결망의 5대 작동 메커니즘</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:70px; text-align:center;">구분</th>
+                  <th style="width:220px;">작동 메커니즘</th>
+                  <th>이론적·실증적 근거</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align:center; font-weight:700;">①</td>
+                  <td><strong>지지망 파괴와 이주 압력</strong></td>
+                  <td>유병률·사망률 증가로 사회·경제적 지지망이 파괴되면 심리적 트라우마와 폐허 속 재건의 절망감으로 이주가 촉진됨 (Hasegawa, 2013).</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700;">②</td>
+                  <td><strong>장기 실향과 가구 분리</strong></td>
+                  <td>동일본 대지진 4년 후에도 약 230,000명이 장기 실향 상태였으며, 초기 6개월 내 다중 이동으로 가구원 분리 및 지역 지지망 상실이 발생함 (IDMC, 2015; Brun, 2005; Esnar &amp; Sapat, 2014).</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700;">③</td>
+                  <td><strong>초기 실향 후 이동 궤적</strong></td>
+                  <td>허리케인 카트리나 연구에서 교육·소득 불평등 및 주거 분리와 더불어 사회연결망이 뉴올리언스 잔류·이탈 전략을 결정함 (Fussell, 2006).</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700;">④</td>
+                  <td><strong>대피소 체류 기간 장기화</strong></td>
+                  <td>사회연결망이 약하거나 붕괴된 주민일수록 지역 복귀나 타지 이주에 실패하여 구호 대피소에 더 오래 머무름 (Brun, 2005; Fussell, 2006).</td>
+                </tr>
+                <tr>
+                  <td style="text-align:center; font-weight:700;">⑤</td>
+                  <td><strong>문화적 연속성 및 초지역적 연계</strong></td>
+                  <td>기존 가족·마을·공동체 네트워크는 문화적 연속성과 일상 관행을 유지하게 돕고, 피난처에서 새로운 연결을 맺는 동시에 고향 유대를 유지함 (Brun, 2005).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-section-title">3. 일본 사회연결망의 특수성: 벼농사 기원, <em>Otagai-sama</em>, 재난 구조 인프라</h3>
+          <div class="info-card">
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>오타가이사마 (<em>Otagai-sama</em>)</strong>: 수 세기 동안 벼농사 공동 노동에서 발전한 관계로, 노동에 대한 보답을 돈이 아닌 타인의 노동으로 상쇄하는 장기 신뢰 기반 호혜 규범임(각주 4). 관혼상제·일상 정보·식료품·금융 거래 전반에서 도시보다 농어촌에 강고히 뿌리내림.</li>
+              <li><strong>1995년 한신·아와지 대지진 구조 통계</strong>: 건물에 매몰·갇혔던 생존자 중 <strong>자력 34.9%</strong>, <strong>가족 31.9%</strong>, <strong>친구·이웃 28.1%</strong>에 의해 구조됨(일본화재학회, 1996). 단순한 물리적 근접성이 아닌 재난 전 구축된 사회연결망이 생명을 구함(각주 5).</li>
+              <li><strong>쓰나미 사망률과 사회자본</strong>: Aldrich &amp; Sawada (2015)는 2011년 동일본 대지진 쓰나미 사망률에 사회자본 수준이 영향을 미쳤음을 제시함(각주 6).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-03" class="content-section">
+          <div class="section-header">
+            <div class="section-num">03</div>
+            <h2 class="section-title">장소특수적 자본 모형 및 조사 설계 (pp. 230–232)</h2>
+          </div>
+
+          <h3 class="sub-section-title">1. 장소특수적 자본 (Local-Specific Capital) 모형</h3>
+          <div class="info-card">
+            <p>Paxson &amp; Rouse (2008)의 모형을 채택하여 소득($Y$)과 장소특수적 자본($C$, 주택·인적 네트워크·농어업 등 지역 한정 일자리 및 장소 애착 포함)의 효용함수를 설정합니다. 마을 잔류 시 소득 $Y^S$와 피해율 $\lambda$만큼 훼손된 자본 $(1-\lambda)C$를 보유하며, 이주 시 타지 소득 $Y^O$를 얻는 대신 장소특수적 자본은 $0$이 됩니다. 개인은 다음 조건이 성립할 때 잔류를 선택합니다:</p>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-48.png" alt="Utility of staying vs relocating equation" class="figure-img" style="max-width:460px;" onclick="openModal(this.src)">
+            <div class="equation-box" style="margin-top:1rem; margin-bottom:0;">
+              $$\mathrm{U}\left(Y^S,\ (1 - \lambda)C\right) \ge U\left(Y^O,\ 0\right)$$
+            </div>
+            <div class="figure-caption"><strong>원문 p. 230 효용 비교 식</strong> ($\lambda$: 재난으로 파괴된 장소특수적 자본의 비율).</div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="layers"></i> 비교정태분석 결과 및 4대 측정 변수</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>비교정태분석</strong>: ① 현재 소득($Y^S$) 증가 시 이주 확률 감소, 타지 소득($Y^O$) 증가 시 이주 확률 증가 / ② 자본 파괴율($\lambda$) 상승 시 이주 확률 증가 / ③ 사전 자본($C$) 클수록 이주 확률 감소.</li>
+              <li><strong>4대 측정 변수</strong>:
+                <ol style="padding-left:1.25rem; margin-top:0.25rem;">
+                  <li><strong>출생지/고향 여부 (Hometown)</strong>: 노다촌 출생 여부('장소와의 연결/장소감' 직접 측정).</li>
+                  <li><strong>재난 전 자가 소유 여부 (House ownership)</strong>: 이주 비용을 수반하는 주택 자산.</li>
+                  <li><strong>사회연결망 규모 및 재난 손실</strong>: 도보 거리 내 거주 인원을 ① <strong>가족·친척(4촌 이내 혈연)</strong>, ② <strong>지역 지인(소방단·자치회 등 비혈연 지역 관계)</strong>, ③ <strong>직장 동료</strong>로 구분하여 2013년 2월(지진 약 2년 후) 기준 현재 vs. 지진 전 인원 차이로 손실량 측정.</li>
+                  <li><strong>지역특수적 산업 (Agriculture / Fishery)</strong>: 특정 지역에만 유효한 어업 면허 등 입지 고착 산업 종사 여부.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <h3 class="sub-section-title">2. 조사 지역(이와테현 노다촌) 및 표본 설계</h3>
+          <div class="alert-box info">
+            <div class="alert-icon"><i data-lucide="map-pin" style="color:var(--accent-primary);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">이와테현 노다촌 피해 현황 및 우편 설문조사 개요 (2013년 2~3월)</strong>
+              • <strong>피해 현황</strong>: 2010년 인구 4,835명. 최고 <strong>37.2m</strong> 쓰나미가 마을 중심부 강타 → <strong>37명 사망</strong>, <strong>810동</strong> 건물 파괴·파손, 유효 응답자 중 <strong>36%(402명)</strong> 부상 확인.<br/>
+              • <strong>표본 및 응답률</strong>: 18~69세 전 주민 <strong>2,853명</strong> 대상 무보수 우편 설문(평균 20분 소요) → <strong>1,142명 회수(40.2%)</strong> → 최종 분석 표본 <strong>971명</strong>(여성 53.2%, 중대 피해 46.8%). 이미 타지로 이주한 주민 제외에 따른 표본 선택 편향 존재.<br/>
+              • <strong>해안 지역 대표성</strong>: 이와테 해안 3촌·4정 평균과 비교 시 인구밀도($57.3$ vs $49.0\text{명/km}^2$), 65세 이상 고령화율($30.0\%$ vs $32.6\%$), 1차 산업 비중($17.7\%$ vs $20.0\%$)이 매우 유사함.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-04" class="content-section">
+          <div class="section-header">
+            <div class="section-num">04</div>
+            <h2 class="section-title">실증 분석 결과 (Results, Tables 15.1–15.4)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="pie-chart"></i> 응답자 이주 의향 분포 및 기술통계 (Table 15.1)</div>
+            <p>향후 거주 의향 질문에서 <strong>계속 잔류 희망 83.0%</strong>, <strong>마을 외부 이주 희망 11.1%</strong>, <strong>일시 이주 후 귀환 희망 5.9%</strong>(관측치 부족으로 분석 제외)로 나타났습니다. 이주 희망 집단은 여성·청년층(평균 41세 vs 53세)·미혼·무자녀·저소득(308만 엔 vs 351만 엔) 경향이 두드러졌으며, 고향 출신·자가 소유·가족친척망·지역인적망·농업 종사 비율은 잔류 집단이 5% 수준에서 유의하게 높았습니다.</p>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-49.png" alt="Table 15.1 Descriptive Statistics" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 15.1 (원문 p. 233 스크린샷)</strong> 잔류 희망 vs. 이주 희망 집단별 기술통계량.</div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th style="text-align:center;">Remain</th>
+                  <th style="text-align:center;">Relocate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Male (1 = male, zero otherwise.)</td><td style="text-align:center;">0.5 (0.5)</td><td style="text-align:center;">0.31 (0.47)*</td></tr>
+                <tr><td>Age (= years at last birthday)</td><td style="text-align:center;">53 (12)</td><td style="text-align:center;">41 (15)*</td></tr>
+                <tr><td>Married (1 = married, zero otherwise)</td><td style="text-align:center;">0.81 (0.4)</td><td style="text-align:center;">0.62 (0.5)*</td></tr>
+                <tr><td>Child (1 = child(ren), zero otherwise)</td><td style="text-align:center;">0.8 (0.4)</td><td style="text-align:center;">0.58 (0.50)*</td></tr>
+                <tr><td>Household income (= real annual income, 10,000 yen)</td><td style="text-align:center;">351 (234)</td><td style="text-align:center;">308 (228)</td></tr>
+                <tr><td>Hometown (1 = Noda, zero otherwise)</td><td style="text-align:center;">0.77 (0.42)</td><td style="text-align:center;">0.59 (0.49)*</td></tr>
+                <tr><td>House ownership (1 = yes, zero otherwise)</td><td style="text-align:center;">0.88 (0.33)</td><td style="text-align:center;">0.64 (0.48)*</td></tr>
+                <tr><td>Family and relatives network (= number of family and relatives)</td><td style="text-align:center;">9.8 (9.53)</td><td style="text-align:center;">9.2 (31.11)*</td></tr>
+                <tr><td>Local human network (= number of friends in Noda, not include family and relatives)</td><td style="text-align:center;">10.8 (20.33)</td><td style="text-align:center;">7.4 (30.11)*</td></tr>
+                <tr><td>Agriculture (1 = farms, zero otherwise)</td><td style="text-align:center;">0.09 (0.29)</td><td style="text-align:center;">0.02 (0.15)*</td></tr>
+                <tr><td>Fishery (1 = fishes, zero otherwise)</td><td style="text-align:center;">0.54 (0.23)</td><td style="text-align:center;">0.03 (0.18)</td></tr>
+                <tr><td>Damage to residence (1 = suffered damage beyond a specified extent, zero otherwise)</td><td style="text-align:center;">0.36 (0.48)</td><td style="text-align:center;">0.34 (0.48)</td></tr>
+                <tr><td>Damage to household income (1 = real income declined, zero otherwise)</td><td style="text-align:center;">−0.34 (0.62)</td><td style="text-align:center;">−0.30 (0.66)</td></tr>
+                <tr><td>Damage to job (1 = lost job due to the disaster, zero otherwise)</td><td style="text-align:center;">0.05 (0.21)</td><td style="text-align:center;">0.04 (0.19)</td></tr>
+                <tr><td>Damage to family and relatives network (= predisaster minus postdisaster)</td><td style="text-align:center;">0.5 (3.6)</td><td style="text-align:center;">−1.7 (24.9)</td></tr>
+                <tr><td>Damage to local human network (= predisaster friends minus postdisaster)</td><td style="text-align:center;">1.4 (5.7)</td><td style="text-align:center;">−1.8 (26.3)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-section-title">1. 이주 의향 결정요인 로지스틱 회귀분석 (Table 15.2)</h3>
+          <div class="figure-container">
+            <img src="image-50.png" alt="Table 15.2 Factors Contributing to Intentions to Relocate" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 15.2 (원문 p. 234 스크린샷)</strong> 이주 의향 결정요인 로지스틱 회귀분석 (Models 1–3).</div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th style="text-align:center;">Model 1</th>
+                  <th style="text-align:center;">Model 2</th>
+                  <th style="text-align:center;">Model 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Male</td><td style="text-align:center;">−0.85 *** (−0.22)</td><td style="text-align:center;">−0.75 *** (−0.23)</td><td style="text-align:center;">−0.55 * (0.28)</td></tr>
+                <tr><td>Age</td><td style="text-align:center;">−0.06 *** (−0.09)</td><td style="text-align:center;">−0.06 *** (−0.01)</td><td style="text-align:center;">−0.06 *** (0.01)</td></tr>
+                <tr><td>Married</td><td style="text-align:center;">−0.72 ** (−0.29)</td><td style="text-align:center;">−0.59 * (−0.31)</td><td style="text-align:center;">−0.89 ** (0.38)</td></tr>
+                <tr><td>Child</td><td style="text-align:center;">0.10 (−0.32)</td><td style="text-align:center;">0.14 (−0.33)</td><td style="text-align:center;">−0.01 (0.39)</td></tr>
+                <tr><td>Household income</td><td style="text-align:center;"></td><td style="text-align:center;">−0.001 * (0.001)</td><td style="text-align:center;">−0.001 (0.001)</td></tr>
+                <tr><td><strong>Hometown</strong></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td class="highlight-cell" style="text-align:center;">−1.10 *** (0.30)</td></tr>
+                <tr><td><strong>House ownership</strong></td><td style="text-align:center;"></td><td style="text-align:center;"></td><td class="highlight-cell" style="text-align:center;">−0.67 ** (0.30)</td></tr>
+                <tr><td>Family and relatives network</td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;">0.01 (0.01)</td></tr>
+                <tr><td>Local human network</td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;">−0.01 (0.01)</td></tr>
+                <tr><td>Agriculture</td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;">−0.52 (0.75)</td></tr>
+                <tr><td>Fishery</td><td style="text-align:center;"></td><td style="text-align:center;"></td><td style="text-align:center;">−0.14 (0.59)</td></tr>
+                <tr><td><strong>Number of observations</strong></td><td style="text-align:center;">971</td><td style="text-align:center;">912</td><td style="text-align:center;">710</td></tr>
+                <tr><td><strong>Pseudo R<sup>2</sup></strong></td><td style="text-align:center;">0.14</td><td style="text-align:center;">0.13</td><td style="text-align:center;">0.18</td></tr>
+                <tr><td><strong>Log L</strong></td><td style="text-align:center;">−321.55</td><td style="text-align:center;">−294.01</td><td style="text-align:center;">−213.74</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-card">
+            <p>• <strong>고향(Hometown, $-1.10^{***}$) vs 자가 소유(House ownership, $-0.67^{**}$)</strong>: 카트리나 연구(Landry et al., 2007)에서 관찰된 '솔라스탈지아(Solastalgia: 깊은 고향 애착이 재난 시 오히려 트라우마를 키워 귀환을 저해하는 현상; Albrecht, 2006)'와 달리, 노다촌에서는 고향 출신일수록 이주 성향이 강하게 억제됨. 또한 주택 가격이 상대적으로 저렴한 해안 농어촌에서는 주택 소유보다 혈연·장소애착의 기반인 고향 변수가 더 큰 영향력을 가짐.</p>
+          </div>
+
+          <h3 class="sub-section-title">2. 재난 피해 변수의 영향: 지역 인적 네트워크 손실 (Table 15.3)</h3>
+          <div class="figure-container">
+            <img src="image-51.png" alt="Table 15.3 Effects of the 2011 Disaster on Intentions to Relocate" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 15.3 (원문 p. 235 스크린샷)</strong> 2011년 재난 피해가 이주 의향에 미친 영향.</div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Variable</th><th style="text-align:center;">Parameter Estimate (s.e.)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Damage to residence</td><td style="text-align:center;">0.25 (0.25)</td></tr>
+                <tr><td>Damage to household income</td><td style="text-align:center;">0.04 (0.20)</td></tr>
+                <tr><td>Damage to job</td><td style="text-align:center;">−0.15 (0.63)</td></tr>
+                <tr><td>Damage to family and relatives network</td><td style="text-align:center;">0.03 (0.03)</td></tr>
+                <tr><td><strong>Damage to local human network</strong></td><td class="highlight-cell" style="text-align:center;">−0.05 ** (0.02)</td></tr>
+                <tr><td><strong>Number of observations</strong> / Pseudo R<sup>2</sup> / Log L</td><td style="text-align:center;">669 / 0.018 / −238.56</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert-box warning">
+            <div class="alert-icon"><i data-lucide="alert-circle" style="color:var(--accent-amber);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">핵심 발견 1: 재난의 물리적 피해가 아닌 '지역 인적 네트워크의 손실'이 이주를 부른다</strong>
+              주거 파손(0.25), 가구소득 감소(0.04), 실직(−0.15)은 모두 통계적으로 유의하지 않았습니다. 오직 <strong>지역 인적 네트워크의 감소(−0.05**)</strong>만이 유의하게 이주 의향을 높였습니다(감소가 음수로 코딩되어 음의 계수는 네트워크 상실 시 이주 증가를 의미). 지역 지인망이 무너지면 생활 지원 기대가 사라져 떠나게 됩니다.
+            </div>
+          </div>
+
+          <h3 class="sub-section-title">3. 주거 피해 유무별 집단 비교: 가족·친척망의 결정적 부상 (Table 15.4)</h3>
+          <div class="figure-container">
+            <img src="image-52.png" alt="Table 15.4 Extent of Damage Suffered and its Effect on Intentions to Relocate" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 15.4 (원문 p. 236 스크린샷)</strong> 주거 피해 집단(Damaged) vs. 비피해 집단(Nondamaged) 비교.</div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th style="text-align:center;">Damaged (n=266)</th>
+                  <th style="text-align:center;">Nondamaged (n=440)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Male</td><td style="text-align:center;">−0.42 (0.44)</td><td style="text-align:center;">−0.81 ** (0.39)</td></tr>
+                <tr><td>Age</td><td style="text-align:center;">−0.06 *** (0.02)</td><td style="text-align:center;">−0.05 *** (0.02)</td></tr>
+                <tr><td>Married</td><td style="text-align:center;">−0.94 (0.64)</td><td style="text-align:center;">−0.92 * (0.49)</td></tr>
+                <tr><td>Child</td><td style="text-align:center;">0.75 (0.64)</td><td style="text-align:center;">−0.25 (0.53)</td></tr>
+                <tr><td>Household income</td><td style="text-align:center;">−0.001 (0.001)</td><td style="text-align:center;">−0.001 (0.001)</td></tr>
+                <tr><td><strong>Hometown</strong></td><td class="highlight-cell" style="text-align:center;">−1.08 ** (0.49)</td><td class="highlight-cell" style="text-align:center;">−0.93 ** (0.39)</td></tr>
+                <tr><td><strong>House ownership</strong></td><td style="text-align:center;">0.28 (0.48)</td><td class="highlight-cell" style="text-align:center;">−1.10 *** (0.42)</td></tr>
+                <tr><td><strong>Family and relatives network</strong></td><td class="highlight-cell" style="text-align:center;">−0.13 ** (0.05)</td><td style="text-align:center;">0.02 (0.02)</td></tr>
+                <tr><td>Local human network</td><td style="text-align:center;">−0.03 (0.05)</td><td style="text-align:center;">−0.01 (0.02)</td></tr>
+                <tr><td>Agriculture</td><td style="text-align:center;">−14.96 (1809)</td><td style="text-align:center;">−0.66 (1.06)</td></tr>
+                <tr><td>Fishery</td><td style="text-align:center;">−16.19 (1626)</td><td style="text-align:center;">0.65 (0.62)</td></tr>
+                <tr><td><strong>Observations / Pseudo R<sup>2</sup> / Log L</strong></td><td style="text-align:center;">266 / 0.253 / −78.79</td><td style="text-align:center;">440 / 0.215 / −120.63</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert-box success">
+            <div class="alert-icon"><i data-lucide="check-circle-2" style="color:var(--accent-emerald);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">핵심 발견 2: 중대 피해 시 물적 자본(자가 소유)의 무력화와 가족·친척망(−0.13**)의 부상</strong>
+              비피해 집단에서는 자가 소유(−1.10***)가 강력한 잔류 요인이지만, <strong>주거 피해 집단에서는 자가 소유 효과(0.28)가 완전히 소멸</strong>하고 대신 <strong>가족·친척 네트워크(−0.13**)</strong>가 유의한 잔류 결정요인으로 작동합니다. 일본 농어촌 사회에서는 자금 대출이나 토지·주택 거래가 지역 지인이 아닌 <strong>가족·친척 간에 이루어지는 특수성</strong> 때문에 물적 자산을 잃은 피해자일수록 친족 네트워크에 의존하게 됩니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-05" class="content-section">
+          <div class="section-header">
+            <div class="section-num">05</div>
+            <h2 class="section-title">결론 및 원문 각주 정밀 해설 (pp. 237–238)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="sparkles"></i> 핵심 결론 및 정책적 함의</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>경제 요인 환원론의 한계</strong>: 순수 경제적 요인만으로는 재난 후 이주 결정을 설명할 수 없으며, 고향 유대와 개인 네트워크 등 사회적 맥락이 핵심입니다.</li>
+              <li><strong>재건 정책의 핵심 메시지</strong>: 비피해 주민에게는 주거 소유 기반 정책이 유효하지만, <strong>피해 주민에게는 주택 재건보다 가족·친척 네트워크 재건이 더욱 본질적</strong>입니다.</li>
+              <li><strong>주거·네트워크 동시 재건 원칙</strong>: 동일본 대지진 복구 과정에서 주거지구 이전(집단이주)을 추진할 때, 당국은 <strong>주거지 재건과 인적 네트워크 재건을 반드시 동시에(simultaneously) 고려</strong>해야 합니다. 재정적 경기 부양책은 경제 활동은 되살릴 수 있어도 인적 네트워크까지 자동 복원하지는 못합니다.</li>
+            </ul>
+          </div>
+
+          <div class="footnotes-card">
+            <h4 style="color:var(--text-main); margin-bottom:0.75rem; font-size:0.95rem;"><i data-lucide="bookmark"></i> 원문 각주 정밀 해설 (Footnotes 1~11)</h4>
+            <ol>
+              <li>노다촌 인구는 1990년 5,285명에서 2014년 4,494명으로 감소하였음.</li>
+              <li>일본 통계국 인구조사에 따르면 2010~2015년 피해 지역인 이와테현 농촌부 인구는 7.4% 감소한 반면, 비피해 지역인 아키타현 농촌부도 9.0% 감소하여 지진과 무관한 농촌 인구 감소가 진행 중이었음.</li>
+              <li>개인정보보호법상 설문 응답자 개인 식별이 불가능하여 이주 의향과 실제 이주 행동 간 상관관계 추적 조사는 불가함.</li>
+              <li>노동에 대한 보답을 금전이 아닌 타인의 노동으로 상쇄하는 장기 신뢰 기반 호혜 관계를 일본에서는 <em>Otagai-sama</em>라 부르며 중시함.</li>
+              <li>단순한 공간적 근접성이 사회적 연결을 의미하지 않으며, 재난 전 이미 구축되어 있던 사회연결망이 재난 후 핵심 역할을 수행함.</li>
+              <li>Aldrich &amp; Sawada (2015)는 주민 1,000명당 범죄율을 사회자본 대리변수로 사용했으나, 본 연구는 사회연결망 구성원 수로 직접 측정함.</li>
+              <li>장소특수적 자본은 장소 애착 등 비경제적 애착도 포함하여 경제적·비경제적 자본 모두를 포괄함.</li>
+              <li>본 설문은 지진 발생 약 2년 뒤인 2013년 2월에 실시됨.</li>
+              <li>허리케인은 사전 대피가 가능하나 지진은 사전 대피가 불가능하다는 자연적 차이가 있음.</li>
+              <li>연령·성별·혼인상태는 인적 네트워크 효과를 식별하기 위한 통제변수이므로 이를 네트워크 역할과 직접 결부 짓기보다 경제적 이유로 해석함.</li>
+              <li>(결론부 재강조) 연령·성별·혼인상태는 통제변수이며 이를 사회연결망의 역할과 연결해 해석하는 것은 적절치 않음.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-06" class="content-section">
+          <div class="section-header">
+            <div class="section-num">06</div>
+            <h2 class="section-title">박사학위 논문 선행연구 9단계 종합 정리</h2>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:70px; text-align:center;">순서</th>
+                  <th style="width:170px;">선행연구 단계</th>
+                  <th>Chapter 15 실증 연구 핵심 내용 매핑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="text-align:center; font-weight:700;">1</td><td><strong>연구배경<br/>(Background)</strong></td><td>2011년 동일본 대지진(사망 15,883명, 실종 2,671명, 3개 현 131,000명 이상 이주)이 기존 농어촌 인구 과소화(연 0.9% 감소, 노다촌 2011년 순유출 2.3%, 29세 이하 청년층 55%)를 가속화함.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">2</td><td><strong>이론적 개념<br/>(Concepts)</strong></td><td><strong>장소특수적 자본(Location-specific capital)</strong>(자가, 인적망, 농어업, 장소 애착), 네트워크 매개 이주 이론, 일본 호혜 규범 <em>Otagai-sama</em>.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">3</td><td><strong>연구목적<br/>(Objectives)</strong></td><td>동일본 대지진 피해 농어촌(노다촌) 잔류 주민의 이주 의향 결정요인 규명 및 물적 피해 대비 사회연결망(가족·친척망 vs. 지역 지인망)의 차별적 역할 검증.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">4</td><td><strong>연구방법<br/>(Methodology)</strong></td><td>2013년 2~3월 노다촌 18~69세 전 주민(2,853명) 우편 설문(회수 1,142명, 40.2%, 분석 표본 n=971). 로짓 회귀 모형(Models 1–3, 피해 변수 모형, 피해 유무 집단 비교 n=266 vs 440).</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">5</td><td><strong>연구결과<br/>(Results)</strong></td><td>잔류 희망 83.0%, 이주 희망 11.1%, 일시 이주 후 귀환 5.9%. Table 15.2에서 고향(−1.10***)·자가(−0.67**)가 이주 억제; Table 15.3에서 지역 지인망 손실(−0.05**)만 유의; Table 15.4에서 피해군은 가족·친척망(−0.13**)이 유의.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">6</td><td><strong>핵심 발견<br/>(Key Findings)</strong></td><td>주택 등 물리적 피해를 입은 주민에게는 자가 소유(0.28)의 정주 효과가 소멸하고, 금전 대출·부동산 거래가 이루어지는 <strong>가족·친척 네트워크</strong>가 핵심 정주 동력으로 작용함.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">7</td><td><strong>연구의 한계<br/>(Limitations)</strong></td><td>이미 마을을 떠난 이주자를 제외한 잔류자 표본 선택 편향, 개인정보보호법상 의향-실제 이주 간 추적 조사 불가(각주 3).</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">8</td><td><strong>이론적 시사점<br/>(Implications)</strong></td><td>재난 이주 경제 모형에 다층적 사회연결망 손실을 결합하고, 주거 재건 시 인적 네트워크 재건의 동시 추진 필요성을 입증함.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">9</td><td><strong>후속연구 시사점<br/>(Future Agenda)</strong></td><td>이주자-잔류자 통합 패널 조사 및 한국 재난 이재민 집단이주 시 '친족·이웃 단위 공동 배치' 효과 및 Q방법론 인식 유형화 연구로 확장.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec-07" class="content-section">
+          <div class="section-header">
+            <div class="section-num">07</div>
+            <h2 class="section-title">재난 현장 적용 KPI 및 주관성 연구(Q방법론) 확장</h2>
+          </div>
+
+          <div class="mermaid-container">
+            <div class="mermaid">
+flowchart LR
+    P1["1단계: 예방 (Prevention)<br/>취약지 장소특수적 자본·<br/>의용소방대·친족망 사전 DB화"] --> P2["2단계: 대비 (Preparedness)<br/>임시주거·대피소 내<br/>마을·친족 단위 클러스터 설계"]
+    P2 --> P3["3단계: 대응 (Response)<br/>72시간 내 가구 분리 방지·<br/>지역 지인망 연락 복구"]
+    P3 --> P4["4단계: 복구 (Recovery)<br/>주거-네트워크 동시 재건 및<br/>Q방법론 인식 유형별 보정"]
+            </div>
+          </div>
+
+          <h3 class="sub-section-title">현장 맞춤형 핵심성과지표 (가중치: 재난대응 고유 70% / 지자체·지역사회 협업 30%)</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>분류</th>
+                  <th>생애주기</th>
+                  <th>가중치</th>
+                  <th>핵심 성과지표 (KPI)</th>
+                  <th>산출식 및 측정 방법</th>
+                  <th>판단 근거 (Ch.15 서브노트 매핑)</th>
+                  <th>관련 법적 근거</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>고유 (70%)</strong></td>
+                  <td><strong>예방</strong></td>
+                  <td style="text-align:center;">20%</td>
+                  <td><strong>취약지역 장소특수적 자본·방재조직 연계 DB 최신화율</strong></td>
+                  <td>(DB 현행화 읍·면·동 수 / 취약 읍·면·동 수) × 100</td>
+                  <td>Ch.15 §3.1 4대 자본 및 §2.4 지역 소방단·주민 구조(94.9%)</td>
+                  <td><strong>재난안전법</strong> 제25조의2<br/><strong>의용소방대법</strong> 제7조</td>
+                </tr>
+                <tr>
+                  <td><strong>고유 (70%)</strong></td>
+                  <td><strong>대비</strong></td>
+                  <td style="text-align:center;">25%</td>
+                  <td><strong>대피·임시주거 가구·친족 분리 방지 배치 계획 수립률</strong></td>
+                  <td>(공동 배치 반영 대피소 수 / 지정 임시주거시설 총수) × 100</td>
+                  <td>Ch.15 §2.3(가구 분리) &amp; Table 15.4(피해군 가족친척망 −0.13**)</td>
+                  <td><strong>재해구호법</strong> 제4조, 제5조</td>
+                </tr>
+                <tr>
+                  <td><strong>고유 (70%)</strong></td>
+                  <td><strong>대응</strong></td>
+                  <td style="text-align:center;">25%</td>
+                  <td><strong>실향 이재민 친족·지역 지인 안부 연계 복구 적기율</strong></td>
+                  <td>(72시간 내 소재·소통 연계 건수 / 실향·분리 접수 총수) × 100</td>
+                  <td>Ch.15 Table 15.3(지역 인적망 손실 −0.05** 시 이주 상승)</td>
+                  <td><strong>소방기본법</strong> 제16조<br/><strong>재난안전법</strong> 제39조</td>
+                </tr>
+                <tr>
+                  <td><strong>협업 (30%)</strong></td>
+                  <td><strong>복구</strong></td>
+                  <td style="text-align:center;">15%</td>
+                  <td><strong>주거지 이주·재건 내 공동체·친족망 동시 배치율</strong></td>
+                  <td>(클러스터 배치 이주 가구 수 / 전체 집단이주 가구 수) × 100</td>
+                  <td>Ch.15 §5 결론(주거·네트워크 동시 재건) &amp; p.230 효용 모형</td>
+                  <td><strong>재난안전법</strong> 제59조<br/><strong>자연재해대책법</strong> 제46조의2</td>
+                </tr>
+                <tr>
+                  <td><strong>협업 (30%)</strong></td>
+                  <td><strong>복구</strong></td>
+                  <td style="text-align:center;">15%</td>
+                  <td><strong>청년·여성·저소득층 정주 유인 연계 지원률</strong></td>
+                  <td>(복합 지원 수혜 청년·저소득 피해자 / 요건 피해자 총수) × 100</td>
+                  <td>Ch.15 §1 청년 순유출 55% &amp; Table 15.1–15.2 보상임금가설</td>
+                  <td><strong>재해구호법</strong> 제4조의2<br/><strong>재난안전법</strong> 제66조</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-section-title">주관성 연구(Q방법론) 실증 확장: Q-진술문 36개 및 4대 예상 유형</h3>
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="list-ordered"></i> 4대 생애주기별 Q-진술문 (Q01~Q36)</div>
+            <div style="font-size:0.88rem; line-height:1.75;">
+              <strong style="color:var(--accent-primary);">[A. 예방 및 장소특수적 자본 인식 단계 (Q01~Q09)]</strong><br/>
+              Q01: 재난 후 잔류·이주를 결정하는 가장 큰 힘은 집값이나 일자리보다 고향에 대한 애착이다. /
+              Q02: 내 집(자가)을 소유하고 있으면 큰 재난이 닥치더라도 쉽게 마을을 떠나지 못한다. /
+              Q03: 농·어업처럼 특정 지역에서만 할 수 있는 생업과 면허를 가진 주민은 재난 후에도 잔류할 수밖에 없다. /
+              Q04: 평소 의용소방대나 마을 자치회 활동에 참여한 주민일수록 재난 시 서로 돕는 힘이 강하다. /
+              Q05: 재난과 무관하게 농어촌 청년층의 도시 유출이 이미 심각하므로 재난 복구만으로는 인구를 지킬 수 없다. /
+              Q06: 재난 이전부터 서로 품앗이하며 신뢰를 쌓은 이웃 관계(<em>Otagai-sama</em>)가 비상시 최고의 안전망이다. /
+              Q07: 지자체는 평상시 취약지역 주민의 혈연·이웃 연결망 분포를 파악하여 재난 대피 계획에 반영해야 한다. /
+              Q08: 대도시보다 소득 수준이 낮은 농어촌 주민들은 더 나은 임금을 찾아 재난을 계기로 떠날 가능성이 크다. /
+              Q09: 단순한 공간적 이웃 거주보다 재난 전에 실제로 소통하고 돕던 관계망의 질이 훨씬 중요하다.<br/><br/>
+
+              <strong style="color:var(--accent-primary);">[B. 대비 및 대피·실향 관리 단계 (Q10~Q18)]</strong><br/>
+              Q10: 임시 대피소나 조립주택을 배정할 때는 무작위 배정보다 기존 마을·친족 단위로 묶어 배치해야 한다. /
+              Q11: 재난 초기 6개월 동안 대피소를 여러 번 옮겨 다니게 되면 가족과 이웃 네트워크가 산산조각 난다. /
+              Q12: 소방과 행정은 대피 단계에서부터 가족·친척이 흩어지지 않도록 가구 통합 대피 경로를 안내해야 한다. /
+              Q13: 사전에 이웃 간 비상 연락망과 구조 역할을 분담해 둔 마을은 지진·쓰나미 시 사망률을 크게 낮출 수 있다. /
+              Q14: 지자체의 이주·복구 안내 정보는 고령층뿐만 아니라 청년과 여성의 눈높이에 맞춰 다르게 설계되어야 한다. /
+              Q15: 임시주거단지를 외곽에 독립적으로 짓기보다 기존 생활권 및 지인들과 걸어서 왕래할 수 있는 곳에 두어야 한다. /
+              Q16: 재난 대비 훈련에는 물리적 대피 요령뿐만 아니라 대피 후 마을 공동체를 유지하는 협력 프로그램이 포함되어야 한다. /
+              Q17: 이미 타지로 이주할 마음을 먹은 젊은 층과 미혼 가구를 붙잡기 위해서는 별도의 정주 대비책이 필요하다. /
+              Q18: 재난 전 지역 내 친목 모임이나 직능단체 가입 여부가 비상시 정보와 구호물자 접근성을 좌우한다.<br/><br/>
+
+              <strong style="color:var(--accent-primary);">[C. 대응 및 네트워크 손실 완충 단계 (Q19~Q27)]</strong><br/>
+              Q19: 재난으로 집이 크게 파손된 사람에게는 집 자체의 가치보다 곁에서 도와줄 가족과 친척의 존재가 훨씬 절실하다. /
+              Q20: 평소 걸어서 오가던 동네 지인들을 재난으로 잃거나 흩어지게 되면 그 마을에 계속 살 의욕을 잃게 된다. /
+              Q21: 집이 파손되었더라도 고향 출신이라는 유대감이 강하면 지역을 떠나지 않고 버티는 힘이 된다. /
+              Q22: 재난 직후 금전 대출이나 주거·토지 지원처럼 큰 도움이 필요한 순간에는 이웃보다 결국 가족과 친척에게 의지하게 된다. /
+              Q23: 재난으로 일자리나 소득이 줄어든 것 자체보다 주변에 의지할 사람이 사라진 고립감이 이주를 부추긴다. /
+              Q24: 재난 발생 직후 구조 활동의 상당 부분은 전문 구조대뿐만 아니라 가족과 이웃의 신속한 협력으로 이루어진다. /
+              Q25: 실향민들이 낯선 피난처에서도 고향의 일상 관행과 문화를 이어갈 수 있는 모임 공간 지원이 시급하다. /
+              Q26: 피해 주민들이 서로 도와 어려움을 극복하는 과정 자체가 마을에 계속 머물고 싶게 만드는 새로운 자본이 된다. /
+              Q27: 재난 직후 흩어진 지역 지인들의 안부와 연락처를 가장 먼저 연결해 주는 것이 현장 구호기관의 핵심 역할이다.<br/><br/>
+
+              <strong style="color:var(--accent-primary);">[D. 복구 및 주거·네트워크 동시 재건 단계 (Q28~Q36)]</strong><br/>
+              Q28: 정부와 지자체는 새 집을 지어주는 것만큼이나 가족·친척·이웃 관계망을 복원하는 사업에 예산을 써야 한다. /
+              Q29: 안전을 위해 주거지를 고지대 등으로 집단이전할 때는 기존 마을 공동체와 친족 연결망이 유지되도록 단지를 설계해야 한다. /
+              Q30: 피해 지역의 상권과 일자리를 살리는 재정 지원만으로는 무너진 인간의 관계망까지 되살릴 수 없다. /
+              Q31: 재건 과정에서 사람들이 돌아오지 않으면 건물과 도로를 아무리 복구해도 도시는 되살아나지 않는다. /
+              Q32: 집이 파손되지 않은 주민에게는 주택 재산 보호가, 집을 잃은 주민에게는 친족 네트워크 유지 지원이 우선되어야 한다. /
+              Q33: 고령층은 새 지역에서 인간관계를 다시 맺기 어렵기 때문에 고향 내에서 노후를 보낼 수 있는 복구 지원이 필요하다. /
+              Q34: 남성 가구주는 가업과 재산 승계 때문에 남으려 하지만, 여성과 청년층을 위한 지역 내 일자리·생활 여건 개선이 시급하다. /
+              Q35: 재난 후 타 지역으로 일시 이주했더라도 언젠가 돌아올 수 있도록 고향과의 연결고리(초지역적 네트워크)를 유지해 주어야 한다. /
+              Q36: 공공의 복구 정책은 개인의 이주 의향뿐만 아니라 개인을 둘러싼 네트워크 구조 전체를 단위로 평가해야 한다.
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="users"></i> 도출 예상 4대 인식 유형 (Typologies)</div>
+            <div style="font-size:0.88rem; line-height:1.75;">
+              <strong>유형 1: 혈연·친족 중심 생존형 (Kinship &amp; Family-Anchor Seekers)</strong> — 중대 피해 시 자가 자산보다 가족·친척망(−0.13**)의 실질적 금융·주거 지원을 정주의 절대 조건으로 인식.<br/>
+              <strong>유형 2: 장소애착 및 원주민 공동체 수호형 (Hometown &amp; Place-Attachment Guardians)</strong> — 피해 수준과 무관하게 고향 정체성(−1.10***)과 <em>Otagai-sama</em> 문화를 중시하며 집단이주 시 마을 단위 보존 요구.<br/>
+              <strong>유형 3: 지역 지인망·일상 인프라 중시형 (Local Tie &amp; Everyday Support Pragmatists)</strong> — 도보 거리 내 지역 지인 손실(−0.05**)이 생활 기반 붕괴로 이어진다고 보며 근접 임시주거 및 빠른 안부 연계 강조.<br/>
+              <strong>유형 4: 경제·청년 기회 및 이동성 중시형 (Economic Opportunity &amp; Mobility Realists)</strong> — 청년(55% 유출)·여성·저소득층 관점에서 보상임금가설에 입각한 지역 일자리 확충 및 초지역적 귀환 유인 강조.
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER NAV -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <a href="chapter11_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Chapter 11 캔터베리 지진과 관계적 레질리언스</a>
+          <a href="../translation/index.html" class="action-btn primary"><i data-lucide="languages"></i> Chapter 15 원문 1:1 대역 리더 보기</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Enlarged view">
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    let isLight = false;
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      if (isLight) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.setAttribute('data-lucide', 'sun');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    });
+
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileBtn && sidebar) {
+      mobileBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+
+    const sections = document.querySelectorAll('.content-section');
+    const navLinks = document.querySelectorAll('#sidebarNav .nav-item');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.pageYOffset >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#mainContent .info-card, #mainContent .alert-box, #mainContent .table-container').forEach(el => {
+        if (!term) {
+          el.style.display = '';
+        } else {
+          el.style.display = el.innerText.toLowerCase().includes(term) ? '' : 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

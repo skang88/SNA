@@ -53,6 +53,11 @@ window.CHAPTERS_META = [
     id: 11, 
     titleEn: "Chapter 11: Organizational Support Networks and Relational Resilience After the 2010/11 Earthquakes in Canterbury, New Zealand", 
     titleKo: "제11장: 2010/11년 뉴질랜드 캔터베리 지진 이후 조직 지원 네트워크와 관계적 레질리언스" 
+  },
+  { 
+    id: 15, 
+    titleEn: "Chapter 15: Stay or Relocate: The Roles of Networks After the Great East Japan Earthquake", 
+    titleKo: "제15장: 잔류할 것인가 이주할 것인가: 동일본 대지진 이후 네트워크의 역할" 
   }
 ];
 window.CHAPTER_DATA = window.CHAPTER_DATA || {};

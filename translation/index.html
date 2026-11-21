@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SNA 원문 1:1 대역(對譯) 리더 | Ch 1~11</title>
+  <title>SNA 원문 1:1 대역(對譯) 리더 | Ch 1~11, 15</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -558,7 +558,7 @@
         <div class="brand-title">
           <span>Social Network Analysis of Disaster Contexts</span>
         </div>
-        <div class="brand-subtitle">원문 100% 대응 좌우 1:1 학술 대역본 (Chapters 1 ~ 11)</div>
+        <div class="brand-subtitle">원문 100% 대응 좌우 1:1 학술 대역본 (Chapters 1 ~ 11, 15)</div>
       </div>
     </div>
 
@@ -647,6 +647,7 @@
   <script src="data/chapter9_data.js"></script>
   <script src="data/chapter10_data.js"></script>
   <script src="data/chapter11_data.js"></script>
+  <script src="data/chapter15_data.js"></script>
 
   <!-- APP LOGIC -->
   <script>
@@ -677,6 +678,7 @@
       meta.forEach(ch => {
         const btn = document.createElement('button');
         btn.className = `chapter-btn ${ch.id === currentChapter ? 'active' : ''}`;
+        btn.dataset.id = ch.id;
         btn.innerHTML = `<span>Ch ${ch.id}</span>`;
         btn.title = ch.titleKo || `Chapter ${ch.id}`;
         btn.onclick = () => loadChapter(ch.id);
@@ -689,13 +691,15 @@
       currentChapter = num;
       
       // Update Tab Active
-      document.querySelectorAll('.chapter-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx + 1 === num);
+      document.querySelectorAll('.chapter-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.id) === num);
       });
 
       // Update Nav Buttons
-      document.getElementById('prevChapterBtn').disabled = (num <= 1);
-      document.getElementById('nextChapterBtn').disabled = (num >= (window.CHAPTERS_META ? window.CHAPTERS_META.length : 10));
+      const metaList = window.CHAPTERS_META || [];
+      const curIdx = metaList.findIndex(ch => ch.id === num);
+      document.getElementById('prevChapterBtn').disabled = (curIdx <= 0);
+      document.getElementById('nextChapterBtn').disabled = (curIdx < 0 || curIdx >= metaList.length - 1);
 
       const chData = window.CHAPTER_DATA && window.CHAPTER_DATA[num];
       const rowsContainer = document.getElementById('rowsContainer');
@@ -792,6 +796,8 @@
 
       // Default paragraph with bold/italic markdown support
       let parsed = escapeHtml(text)
+        .replace(/\\\*/g, '&#42;')
+        .replace(/&lt;(sup|sub)&gt;(.*?)&lt;\/\1&gt;/g, '<$1>$2</$1>')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/\n/g, '<br>');
@@ -817,17 +823,20 @@
         if (line.includes('---')) continue; // divider
 
         let cells = line.split('|').slice(1, -1).map(c => c.trim());
+        const formatCell = (c) => escapeHtml(c)
+          .replace(/&lt;(sup|sub)&gt;(.*?)&lt;\/\1&gt;/g, '<$1>$2</$1>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
         if (isHeader) {
           html += '<thead><tr>';
           cells.forEach(c => {
-            html += `<th>${escapeHtml(c).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</th>`;
+            html += `<th>${formatCell(c)}</th>`;
           });
           html += '</tr></thead><tbody>';
           isHeader = false;
         } else {
           html += '<tr>';
           cells.forEach(c => {
-            html += `<td>${escapeHtml(c).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</td>`;
+            html += `<td>${formatCell(c)}</td>`;
           });
           html += '</tr>';
         }
@@ -928,11 +937,14 @@
 
     // Prev / Next Chapter Buttons
     document.getElementById('prevChapterBtn').onclick = () => {
-      if (currentChapter > 1) loadChapter(currentChapter - 1);
+      const metaList = window.CHAPTERS_META || [];
+      const curIdx = metaList.findIndex(ch => ch.id === currentChapter);
+      if (curIdx > 0) loadChapter(metaList[curIdx - 1].id);
     };
     document.getElementById('nextChapterBtn').onclick = () => {
-      const maxCh = window.CHAPTERS_META ? window.CHAPTERS_META.length : 10;
-      if (currentChapter < maxCh) loadChapter(currentChapter + 1);
+      const metaList = window.CHAPTERS_META || [];
+      const curIdx = metaList.findIndex(ch => ch.id === currentChapter);
+      if (curIdx >= 0 && curIdx < metaList.length - 1) loadChapter(metaList[curIdx + 1].id);
     };
 
     // Start
