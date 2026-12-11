@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>재난관리연구방법론 | Chapter 17. 재난 대응·복구·적응을 위한 SNA의 실무적·정책적 적실성</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mermaid JS for diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof mermaid !== 'undefined') {
+        try {
+          mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Sans KR, Inter, sans-serif',
+            flowchart: {
+              useMaxWidth: false,
+              htmlLabels: true,
+              curve: 'basis'
+            }
+          });
+        } catch(e) {
+          console.warn('Mermaid initialization deferred:', e);
+        }
+      }
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c31;
+      --bg-sidebar: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #26354d;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: #334155;
+      --sidebar-border: #1e293b;
+      --sidebar-width: 320px;
+      --glass-bg: rgba(19, 28, 49, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --accent-primary: #0284c7;
+      --accent-secondary: #6366f1;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-purple: #9333ea;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --border-color: #e2e8f0;
+      --sidebar-border: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+    /* SIDEBAR */
+    #sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--sidebar-border);
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--sidebar-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 100%);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .sidebar-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .sidebar-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .sidebar-search { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--sidebar-border); }
+    .search-input-wrapper { position: relative; display: flex; align-items: center; }
+    .search-input-wrapper i { position: absolute; left: 0.75rem; color: var(--text-dim); pointer-events: none; width: 16px; height: 16px; }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem 0.45rem 2.2rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 1rem 0.75rem; }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      margin-bottom: 0.15rem;
+    }
+    .nav-item:hover { color: var(--text-main); background-color: var(--bg-card); transform: translateX(3px); }
+    .nav-item.active {
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      font-weight: 600;
+      border-left: 3px solid var(--accent-primary);
+    }
+    .nav-item i { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .theme-toggle-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-primary); }
+
+    /* MAIN CONTENT */
+    #main-wrapper { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--accent-primary); text-decoration: none; }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .action-btn:hover { border-color: var(--accent-primary); background: var(--bg-card-hover); color: var(--accent-primary); }
+    .action-btn.primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; }
+    .action-btn.primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+
+    .progress-bar-container { position: fixed; top: 0; left: var(--sidebar-width); right: 0; height: 3px; background: transparent; z-index: 101; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); transition: width 0.1s ease; }
+
+    .content-container { max-width: 1080px; margin: 0 auto; padding: 3rem 2.5rem 6rem; width: 100%; }
+
+    /* Hero Section */
+    .chapter-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .chapter-hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .chapter-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .hero-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tag-chapter { background: rgba(56, 189, 248, 0.15); color: var(--accent-primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-category { background: rgba(129, 140, 248, 0.15); color: var(--accent-secondary); border: 1px solid rgba(129, 140, 248, 0.3); }
+    .tag-academic { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .hero-title-ko { font-family: 'Outfit', 'Noto Sans KR', sans-serif; font-size: 2.1rem; font-weight: 800; color: var(--text-main); line-height: 1.35; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero-title-en { font-family: 'Inter', sans-serif; font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.75rem; font-weight: 400; }
+
+    .author-card { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; }
+    .author-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); }
+    .author-item strong { color: var(--text-main); }
+
+    /* Section Styling */
+    .content-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border-color); }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem; font-weight: 800; color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); box-shadow: 0 2px 6px rgba(56, 189, 248, 0.3);
+    }
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .sub-section-title { font-size: 1.2rem; font-weight: 700; color: var(--accent-primary); margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .sub-section-title::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent-primary); border-radius: 2px; }
+
+    /* Card Panels */
+    .info-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .info-card:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: var(--shadow-md); }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+
+    /* Alerts */
+    .alert-box { border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 4px solid; background: var(--bg-card); display: flex; gap: 1rem; align-items: flex-start; }
+    .alert-box.info { border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.08); }
+    .alert-box.success { border-color: var(--accent-emerald); background: rgba(52, 211, 153, 0.08); }
+    .alert-box.warning { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.08); }
+    .alert-box.danger { border-color: var(--accent-rose); background: rgba(251, 113, 133, 0.08); }
+    .alert-icon { flex-shrink: 0; margin-top: 0.2rem; }
+    .alert-content { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
+    .alert-content strong.alert-title { display: block; margin-bottom: 0.35rem; font-size: 0.98rem; }
+
+    /* Equation Box */
+    .equation-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-secondary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tables */
+    .table-container { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    th { background: rgba(56, 189, 248, 0.1); color: var(--accent-primary); font-weight: 700; padding: 0.85rem 1rem; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-main); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .highlight-cell { background: rgba(56, 189, 248, 0.08); font-weight: 600; color: var(--accent-primary); }
+
+    /* Figures & Images */
+    .figure-container { margin: 2rem 0; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+    .figure-img { max-width: 100%; height: auto; border-radius: var(--radius-sm); cursor: zoom-in; transition: var(--transition); box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: #ffffff; }
+    .figure-img:hover { transform: scale(1.01); }
+    .figure-caption { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Mermaid diagrams */
+    .mermaid-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; overflow-x: auto; text-align: center; }
+
+    /* Footnotes */
+    .footnotes-card { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted); }
+    .footnotes-card ol { padding-left: 1.5rem; }
+    .footnotes-card li { margin-bottom: 0.5rem; line-height: 1.6; }
+
+    /* Modal for Image Zoom */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; cursor: zoom-out; }
+    .modal img { max-width: 90vw; max-height: 90vh; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); border: 1px solid var(--border-color); background: #ffffff; }
+
+    /* Search Highlight */
+    mark.search-hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main-wrapper { margin-left: 0; }
+      .progress-bar-container { left: 0; }
+      .mobile-menu-btn { display: inline-flex !important; }
+    }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); cursor: pointer; padding: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-badge"><i data-lucide="network"></i> SNA Academic Sub-Note</div>
+      <div class="sidebar-title">재난관리연구방법론</div>
+      <div class="sidebar-subtitle">Chapter 17 정밀 학술 분석</div>
+    </div>
+
+    <div class="sidebar-search">
+      <div class="search-input-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="본문 키워드 필터링...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-title">목차 (Table of Contents)</div>
+      <a href="#sec-01" class="nav-item active"><i data-lucide="book-open"></i> 1. 도입 및 이분법 탈피</a>
+      <a href="#sec-02" class="nav-item"><i data-lucide="zap"></i> 2. 재난 대응의 네트워크</a>
+      <a href="#sec-03" class="nav-item"><i data-lucide="git-merge"></i> 3. 재난 복구와 경계조직</a>
+      <a href="#sec-04" class="nav-item"><i data-lucide="globe"></i> 4. 재난 적응 11대 정책 의제</a>
+      <a href="#sec-05" class="nav-item"><i data-lucide="award"></i> 5. 국제 정책 프레임워크 결론</a>
+      <a href="#sec-06" class="nav-item"><i data-lucide="file-text"></i> 6. 박사학위 선행연구 9단계</a>
+      <a href="#sec-07" class="nav-item"><i data-lucide="shield-alert"></i> 7. 현장 적용 KPI 및 Q방법론</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="theme-toggle"><i data-lucide="moon" id="theme-icon"></i> 테마 전환</button>
+      <a href="../index.html" class="action-btn" title="연구 포털로 이동"><i data-lucide="home"></i> 포털</a>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper">
+    <header class="top-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">
+          <a href="../index.html">SNA 교재</a>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span>Chapter 17</span>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span style="color:var(--text-main); font-weight:600;">SNA 실무적·정책적 적실성</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="chapter16_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.16 멕시코·에콰도르</a>
+        <a href="../index.html" class="action-btn"><i data-lucide="home"></i> 연구 포털</a>
+      </div>
+    </header>
+
+    <div class="content-container">
+      <!-- CHAPTER HERO -->
+      <section class="chapter-hero">
+        <div class="hero-meta-row">
+          <span class="hero-tag tag-chapter">Chapter 17</span>
+          <span class="hero-tag tag-category">전 장 종합 & 국제 정책</span>
+          <span class="hero-tag tag-academic">경계조직 · HRNA · 센다이 프레임워크</span>
+        </div>
+        <h1 class="hero-title-ko">재난 대응, 복구 및 적응을 위한 사회연결망 분석의 실무적·정책적 적실성</h1>
+        <div class="hero-title-en">The Practical and Policy Relevance of Social Network Analysis for Disaster Response, Recovery, and Adaptation</div>
+        <div class="author-card">
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Julie K. Maldonado</strong> (Livelihoods Knowledge Exchange Network, Santa Barbara, CA)</span></div>
+          <div class="author-item"><i data-lucide="book"></i><span>Elsevier (2017), pp. 255–267 | DOI: 10.1016/B978-0-12-805196-2.00017-0</span></div>
+        </div>
+      </section>
+
+      <main id="mainContent">
+
+        <!-- SECTION 1 -->
+        <section id="sec-01" class="content-section">
+          <div class="section-header">
+            <div class="section-num">01</div>
+            <h2 class="section-title">도입 개관 및 재난 맥락의 SNA: 이분법을 넘어 (pp. 256–258)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="compass"></i> 교재 전 장(Ch.1~16)의 정책·실무 종합과 2대 행동 촉구</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>기존 행정 계획의 맹점</strong>: 정부·기관 주도의 재난 계획·대응·복구는 정보 흐름과 유·무형 복구 수요를 매개하는 지역사회 구조와 비공식 교환을 간과함(Harris &amp; Doerfel, Ch.6).</li>
+              <li><strong>숨은 핵심 노드와 비공식 교환</strong>: 핵심 노드는 공식 지도자가 아니라 <strong>"현관(porch)에 앉아 정보 흐름의 중심이 되는 어르신"</strong>일 수 있음. 2010년 BP 원유 유출 사고 당시 어업 상실로 타지 가족에게 해산물을 보내지 못하게 되자 원거리 가족의 사회적·문화적 유대까지 단절됨(Maldonado, 2014a).</li>
+              <li><strong>국제 정책 프레임워크의 진화</strong>: <strong>센다이 프레임워크(2015–2030)</strong>는 과학·연구기관 및 기존 네트워크 조정을 통한 위험 이해와 인간 이동성의 지지 기제 역할을 명시(UNISDR, 2015b). UN·세계은행·EU의 <strong>PDNA</strong>는 경제 손실(DaLA)에 더해 사회연결망 손실을 다루는 <strong>인간복구수요평가(HRNA)</strong>를 도입함.</li>
+              <li><strong>이분법(Binary Framing) 탈피</strong>: 여전히 많은 정책이 네트워크를 <strong>'단절됨/단절되지 않음(on/off)'</strong> 이분법으로만 취급하나(Faas et al., 2015), 실제 사회 체계의 수준·밀도·구조·권력 위계를 정밀 측정해야 함.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-02" class="content-section">
+          <div class="section-header">
+            <div class="section-num">02</div>
+            <h2 class="section-title">재난 대응에서의 네트워크 (pp. 259–260)</h2>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th style="width:220px;">핵심 영역</th><th style="width:95px; text-align:center;">연계 장</th><th>정책 및 실무 적용 지침</th></tr></thead>
+              <tbody>
+                <tr><td><strong>조직 간 협력 &amp; 집합 네트워크 평가</strong></td><td style="text-align:center;">Ch.3, 5, 7</td><td>단일 기관 단독 대응 불가. 개별 기관이 아닌 <strong>집합 사건대응 네트워크(IRN)</strong> 전체의 네트워크 성과를 평가하는 실무 지표 필요.</td></tr>
+                <tr><td><strong>확대 친족 지지 기제</strong></td><td style="text-align:center;">Ch.8</td><td>재난 충격 시 잠재된 <strong>확대 친족(extended kin)</strong> 유대가 활성화되고 친구 유대가 약화됨. 대응 프로그램에 확대 친족 지원 경로 반영 필요.</td></tr>
+                <tr><td><strong>소셜미디어 핵심 정보원 노출</strong></td><td style="text-align:center;">Ch.7, 10</td><td>트위터 주의 집중 네트워크 재편 및 휴대전화 활동 데이터 분석을 통해 숨겨진 핵심 정보원과 구호 투입 경로를 노출.</td></tr>
+                <tr><td><strong>사전 지역 이해관계자 네트워크</strong></td><td style="text-align:center;">Ch.6</td><td>미국 NRF 등 공식 체계가 놓치는 지역 이해관계자·풀뿌리 유대는 정보 중개 효율이 가장 높으므로 사전 계획에 편입해야 함.</td></tr>
+                <tr><td><strong>민관 시너지 포착</strong></td><td style="text-align:center;">Ch.4</td><td>네트워크 분석을 통해 사회적으로 고립된 생존자를 정밀 표적화하고 정부-비정부 비상관리팀 간 시너지와 지원 범위 확대.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-03" class="content-section">
+          <div class="section-header">
+            <div class="section-num">03</div>
+            <h2 class="section-title">재난 복구에서의 네트워크 (pp. 260–263)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="git-merge"></i> 시민사회, 친족 배태성, 경계조직(Boundary Organizations)과 가교자</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>사전 신뢰와 시민사회 장기 진화 (Ch.10, Ch.11)</strong>: 캔터베리 지진(Ch.11)의 사전 신뢰 경로와 원촨 대지진 3년 후(Ch.10) 풀뿌리 시민사회의 장기 관계 유지가 참여적 복구(PDNA/HRNA)의 토대임.</li>
+              <li><strong>친족 배태성과 연구 윤리 (Ch.8, Ch.9)</strong>: 가족이 복구 지원의 중심이나 <strong>잠재적 유대와 실현된 유대</strong>를 구분해야 함. 위기 직후 주민에게 네트워크 조사를 강행하는 것은 비윤리적이므로 <strong>재난 전 사전 조사</strong>나 복구 진전 후 존중을 담은 조사가 필요함.</li>
+              <li><strong>경계조직(Boundary Organizations)과 링크-탱크(Link-Tanks)</strong>: 불신·권력 불균형·문화 갈등을 넘어 협상가·번역가로 기능함(Ch.3, Ch.6, Ch.11). 단, <strong>경계조직과 가교 행위자 모두 취약성(vulnerability)에 노출</strong>되므로 정책적으로 보호해야 함(Ch.2).</li>
+              <li><strong>연구자의 윤리적 가교 책임</strong>: 소외 공동체를 대신해 정책 기회에 접근하는 연구자는 문화적으로 민감한 정보를 보호하면서 공동체의 목소리를 신중히 전달해야 함(Maldonado, 2014b).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-04" class="content-section">
+          <div class="section-header">
+            <div class="section-num">04</div>
+            <h2 class="section-title">재난 적응에서의 네트워크: 11대 정책 의제 (pp. 263–266)</h2>
+          </div>
+
+          <div class="alert-box warning">
+            <div class="alert-icon"><i data-lucide="globe" style="color:var(--accent-amber);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">기후 재난 실향의 급증과 공동체 단위 이주(Community-Wide Relocation)의 시급성</strong>
+              2007~2014년 연평균 <strong>2,250만 명(매일 62,000명)</strong>이 기후·기상 재난으로 실향했으며(NRC &amp; IDMC, 2015), 자연재해 건수는 2배 증가(10건 중 9건 기후 관련)했습니다. 동일본 대지진(Ch.15)에서 입증되었듯 <strong>인적 네트워크 상실이 이주의 핵심 동인</strong>이므로, FEMA의 개별 가구 매입(buyout)처럼 공동체를 해체하는 방식에서 벗어나 <strong>공동체 단위 이주 및 주거·네트워크 동시 재건</strong>으로 전환해야 합니다.
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="layers"></i> 재난 적응 핵심 원칙 종합</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>비공식 위험공유의 창발 효과 (Ch.13, Ch.14)</strong>: 피지 호혜 안전망 약화(Ch.14)와 카메룬 가축 이전의 창발적 위험관리 효과(Ch.13)를 정책에 반영.</li>
+              <li><strong>내재적 유연성 (Ch.11, Ch.12, Ch.16)</strong>: 네트워크 수준 전략에 인종·계급·성별 맥락을 반영하는 유연성 내재화.</li>
+              <li><strong>사회적 뿌리 해결 &amp; '농촌에 살 권리'</strong>: 재난위험경감 명목의 개발 중심 강제 이주를 경계하고, 도시 시장 편입 대신 전통 생계·비공식 교환 관행을 유지할 권리(Marino &amp; Lazrus, 2015)를 보장.</li>
+              <li><strong>사람 중심 프레임워크 &amp; 인간 기반 소통 경로</strong>: 지역 지식(local knowledge) 포용, 기술 채널을 넘어선 인간 기반 소통 경로 구축, 미국 <strong>제3차 국가기후평가(2010–14)</strong> SNA처럼 누락 이해관계자 진단(Cloyd et al., 2015).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-05" class="content-section">
+          <div class="section-header">
+            <div class="section-num">05</div>
+            <h2 class="section-title">결론: 국제 재난 정책 프레임워크 지침 (pp. 266–267)</h2>
+          </div>
+
+          <div class="alert-box success">
+            <div class="alert-icon"><i data-lucide="sparkles" style="color:var(--accent-emerald);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">정책의 문을 계속 두드리며, 우리 자신의 네트워크를 맵핑하라</strong>
+              사회과학자들의 30년 넘는 지속적 요구는 DaLA에서 HRNA로, 효고에서 센다이 프레임워크로의 전환을 이끌어냈습니다. SNA 시각화는 정책결정자가 소화할 수 있는 <strong>간결하고 명확한 스토리</strong>와 결합되어야 하며, 연구자와 실무자 스스로가 <strong>자신의 사회연결망을 맵핑</strong>하여 가장 뜻밖의 자리에서 변화를 이끌 전략적 경로를 찾아내야 합니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-06" class="content-section">
+          <div class="section-header">
+            <div class="section-num">06</div>
+            <h2 class="section-title">박사학위 논문 선행연구 9단계 종합 정리</h2>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th style="width:70px; text-align:center;">순서</th><th style="width:160px;">단계</th><th>Chapter 17 핵심 내용 매핑</th></tr></thead>
+              <tbody>
+                <tr><td style="text-align:center; font-weight:700;">1</td><td><strong>연구배경</strong></td><td>기후 재난 실향 급증(연 2,250만 명). 기존 행정 계획이 지역 네트워크를 무시하거나 '단절/비단절' 이분법에만 머무르는 한계.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">2</td><td><strong>이론적 개념</strong></td><td>집합 네트워크 성과(IRN), 친족 배태성, 경계조직·링크탱크·가교자, 사람 중심 프레임워크, 내재적 유연성.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">3</td><td><strong>연구목적</strong></td><td>본서 제1~16장의 SNA 성과를 대응·복구·적응 3단계로 종합하여 국제·국가 재난 정책 지침 및 연구자 행동 의제 도출.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">4</td><td><strong>연구방법</strong></td><td>전 세계 재난 사례(Ch.1~16) 및 국제 정책 프레임워크(센다이, PDNA/HRNA, 미국 3차 국가기후평가 SNA)에 대한 질적 메타 종합 분석.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">5</td><td><strong>연구결과</strong></td><td>대응 5대 영역(IRN, 확대친족, SNS, 사전 이해관계자, 민관시너지), 복구 5대 영역(시민사회, 친족배태성, 경계조직, 가교자), 적응 11대 영역 도출.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">6</td><td><strong>핵심 발견</strong></td><td>on/off 이분법 탈피, 개별 매입이 아닌 공동체 단위 이주, 기술 채널을 넘어선 인간 기반 소통 경로, 경계조직·가교자 취약성 완화 필수.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">7</td><td><strong>연구의 한계</strong></td><td>1차 실증 분석이 아닌 정책 종합 논고이며, 센다이·HRNA의 담론 변화가 실제 현장 실행으로 완전히 전환되지 못한 간극 존재.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">8</td><td><strong>이론적 시사점</strong></td><td>재난 SNA를 정책 설계·평가 도구로 격상시키고, 재난 현장 연구 윤리 및 연구자 자가 네트워크 맵핑을 통한 정책 영향력 이론화.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">9</td><td><strong>후속연구 시사점</strong></td><td>한국 재난관리체계 내 경계조직·HRNA·공동체 단위 이주 KPI 제도화 및 Q방법론 기반 거버넌스 인식 유형 실증.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec-07" class="content-section">
+          <div class="section-header">
+            <div class="section-num">07</div>
+            <h2 class="section-title">현장 적용 KPI 및 주관성 연구(Q방법론) 확장</h2>
+          </div>
+
+          <div class="mermaid-container">
+            <div class="mermaid">
+flowchart LR
+    P1["1단계: 예방<br/>숨은 정보 노드 맵핑<br/>재난 전 윤리적 조사"] --> P2["2단계: 대비<br/>경계조직·링크탱크 지정<br/>집합 IRN 훈련 평가"]
+    P2 --> P3["3단계: 대응<br/>SNS·현장 핵심정보원<br/>고립 생존자 표적 구호"]
+    P3 --> P4["4단계: 복구·적응<br/>DaLA+HRNA 통합 평가<br/>공동체 단위 이주·Q환류"]
+            </div>
+          </div>
+
+          <h3 class="sub-section-title">현장 맞춤형 KPI (재난관리기관 고유 70% / 경계조직·지자체 협업 30%)</h3>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>분류</th><th>단계</th><th>가중치</th><th>핵심 성과지표 (KPI)</th><th>판단 근거 (Ch.17 매핑)</th><th>법적 근거</th></tr></thead>
+              <tbody>
+                <tr><td><strong>고유</strong></td><td>예방</td><td style="text-align:center;">20%</td><td><strong>지역 비공식 핵심 정보 노드(인간 기반 경로) 사전 맵핑률</strong></td><td>Ch.17 §1.2("현관 어르신")·§4.6(인간 기반 소통)</td><td>재난안전법 제38조의2</td></tr>
+                <tr><td><strong>고유</strong></td><td>대비</td><td style="text-align:center;">25%</td><td><strong>집합 사건대응 네트워크(IRN) 다기관 합동 평가지표 적용률</strong></td><td>Ch.17 §2.1(집합 네트워크 성과 평가, Ch.3·5)</td><td>재난안전법 제35조</td></tr>
+                <tr><td><strong>고유</strong></td><td>대응</td><td style="text-align:center;">25%</td><td><strong>SNS·현장 SNA 기반 고립 생존자·핵심 정보원 식별 적기율</strong></td><td>Ch.17 §2.3(SNS 노출, Ch.7·10)·§2.5(고립 생존자)</td><td>소방기본법 제16조</td></tr>
+                <tr><td><strong>협업</strong></td><td>복구</td><td style="text-align:center;">15%</td><td><strong>인간복구수요평가(HRNA)·경계조직 의견 복구계획 반영률</strong></td><td>Ch.17 §1.2(PDNA: DaLA+HRNA)·§3.3(경계조직)</td><td>재난안전법 제59조</td></tr>
+                <tr><td><strong>협업</strong></td><td>적응</td><td style="text-align:center;">15%</td><td><strong>공동체 단위 이주·생계 관행 보존 정책 지침 이행률</strong></td><td>Ch.17 §4.4(공동체 단위 이주)·§4.5(농촌에 살 권리)</td><td>자연재해대책법 제46조의2</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="users"></i> 주관성 연구(Q방법론) 36개 진술문 및 4대 예상 유형 (상세 목록은 chapter17-subnote.md 참조)</div>
+            <div style="font-size:0.88rem; line-height:1.75;">
+              <strong>유형 1: 집합 네트워크·데이터 기반 대응 효율형</strong> — 집합 사건대응 네트워크 성과 평가, SNS 분석, 고립 생존자 표적 구호 중시.<br/>
+              <strong>유형 2: 경계조직·가교 거버넌스 촉진형</strong> — 경계조직·링크탱크 육성, 가교자 취약성 보호, 연구자 네트워크 맵핑 강조.<br/>
+              <strong>유형 3: 공동체 단위 이주·인권 중심 적응형</strong> — 개별 매입 반대, 공동체 단위 이주, 생계 관행·지역 지식·사람 중심 프레임워크 중시.<br/>
+              <strong>유형 4: HRNA·비공식 안전망 통합 복구형</strong> — DaLA를 넘어 사회연결망 손실(HRNA) 통합 및 재난 전 윤리적 사전 조사 중시.
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER NAV -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <a href="chapter16_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.16 멕시코·에콰도르</a>
+          <a href="../index.html" class="action-btn primary"><i data-lucide="home"></i> SNA 연구 포털로 돌아가기</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Enlarged view">
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    let isLight = false;
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      if (isLight) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.setAttribute('data-lucide', 'sun');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    });
+
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileBtn && sidebar) {
+      mobileBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+
+    const sections = document.querySelectorAll('.content-section');
+    const navLinks = document.querySelectorAll('#sidebarNav .nav-item');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.pageYOffset >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#mainContent .info-card, #mainContent .alert-box, #mainContent .table-container').forEach(el => {
+        if (!term) {
+          el.style.display = '';
+        } else {
+          el.style.display = el.innerText.toLowerCase().includes(term) ? '' : 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

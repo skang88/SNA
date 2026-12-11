@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>재난관리연구방법론 | Chapter 16. 멕시코·에콰도르 개인 네트워크와 성별 재난 후 웰빙</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mermaid JS for diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof mermaid !== 'undefined') {
+        try {
+          mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Sans KR, Inter, sans-serif',
+            flowchart: {
+              useMaxWidth: false,
+              htmlLabels: true,
+              curve: 'basis'
+            }
+          });
+        } catch(e) {
+          console.warn('Mermaid initialization deferred:', e);
+        }
+      }
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c31;
+      --bg-sidebar: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #26354d;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: #334155;
+      --sidebar-border: #1e293b;
+      --sidebar-width: 320px;
+      --glass-bg: rgba(19, 28, 49, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --accent-primary: #0284c7;
+      --accent-secondary: #6366f1;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-purple: #9333ea;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --border-color: #e2e8f0;
+      --sidebar-border: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+    /* SIDEBAR */
+    #sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--sidebar-border);
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--sidebar-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 100%);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .sidebar-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .sidebar-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .sidebar-search { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--sidebar-border); }
+    .search-input-wrapper { position: relative; display: flex; align-items: center; }
+    .search-input-wrapper i { position: absolute; left: 0.75rem; color: var(--text-dim); pointer-events: none; width: 16px; height: 16px; }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem 0.45rem 2.2rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 1rem 0.75rem; }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      margin-bottom: 0.15rem;
+    }
+    .nav-item:hover { color: var(--text-main); background-color: var(--bg-card); transform: translateX(3px); }
+    .nav-item.active {
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      font-weight: 600;
+      border-left: 3px solid var(--accent-primary);
+    }
+    .nav-item i { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .theme-toggle-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-primary); }
+
+    /* MAIN CONTENT */
+    #main-wrapper { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--accent-primary); text-decoration: none; }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .action-btn:hover { border-color: var(--accent-primary); background: var(--bg-card-hover); color: var(--accent-primary); }
+    .action-btn.primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; }
+    .action-btn.primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+
+    .progress-bar-container { position: fixed; top: 0; left: var(--sidebar-width); right: 0; height: 3px; background: transparent; z-index: 101; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); transition: width 0.1s ease; }
+
+    .content-container { max-width: 1080px; margin: 0 auto; padding: 3rem 2.5rem 6rem; width: 100%; }
+
+    /* Hero Section */
+    .chapter-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .chapter-hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .chapter-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .hero-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tag-chapter { background: rgba(56, 189, 248, 0.15); color: var(--accent-primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-category { background: rgba(129, 140, 248, 0.15); color: var(--accent-secondary); border: 1px solid rgba(129, 140, 248, 0.3); }
+    .tag-academic { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .hero-title-ko { font-family: 'Outfit', 'Noto Sans KR', sans-serif; font-size: 2.1rem; font-weight: 800; color: var(--text-main); line-height: 1.35; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero-title-en { font-family: 'Inter', sans-serif; font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.75rem; font-weight: 400; }
+
+    .author-card { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; }
+    .author-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); }
+    .author-item strong { color: var(--text-main); }
+
+    /* Section Styling */
+    .content-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border-color); }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem; font-weight: 800; color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); box-shadow: 0 2px 6px rgba(56, 189, 248, 0.3);
+    }
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .sub-section-title { font-size: 1.2rem; font-weight: 700; color: var(--accent-primary); margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .sub-section-title::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent-primary); border-radius: 2px; }
+
+    /* Card Panels */
+    .info-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .info-card:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: var(--shadow-md); }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+
+    /* Alerts */
+    .alert-box { border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 4px solid; background: var(--bg-card); display: flex; gap: 1rem; align-items: flex-start; }
+    .alert-box.info { border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.08); }
+    .alert-box.success { border-color: var(--accent-emerald); background: rgba(52, 211, 153, 0.08); }
+    .alert-box.warning { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.08); }
+    .alert-box.danger { border-color: var(--accent-rose); background: rgba(251, 113, 133, 0.08); }
+    .alert-icon { flex-shrink: 0; margin-top: 0.2rem; }
+    .alert-content { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
+    .alert-content strong.alert-title { display: block; margin-bottom: 0.35rem; font-size: 0.98rem; }
+
+    /* Equation Box */
+    .equation-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-secondary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tables */
+    .table-container { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    th { background: rgba(56, 189, 248, 0.1); color: var(--accent-primary); font-weight: 700; padding: 0.85rem 1rem; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-main); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .highlight-cell { background: rgba(56, 189, 248, 0.08); font-weight: 600; color: var(--accent-primary); }
+
+    /* Figures & Images */
+    .figure-container { margin: 2rem 0; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+    .figure-img { max-width: 100%; height: auto; border-radius: var(--radius-sm); cursor: zoom-in; transition: var(--transition); box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: #ffffff; }
+    .figure-img:hover { transform: scale(1.01); }
+    .figure-caption { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Mermaid diagrams */
+    .mermaid-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; overflow-x: auto; text-align: center; }
+
+    /* Footnotes */
+    .footnotes-card { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted); }
+    .footnotes-card ol { padding-left: 1.5rem; }
+    .footnotes-card li { margin-bottom: 0.5rem; line-height: 1.6; }
+
+    /* Modal for Image Zoom */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; cursor: zoom-out; }
+    .modal img { max-width: 90vw; max-height: 90vh; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); border: 1px solid var(--border-color); background: #ffffff; }
+
+    /* Search Highlight */
+    mark.search-hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main-wrapper { margin-left: 0; }
+      .progress-bar-container { left: 0; }
+      .mobile-menu-btn { display: inline-flex !important; }
+    }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); cursor: pointer; padding: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-badge"><i data-lucide="network"></i> SNA Academic Sub-Note</div>
+      <div class="sidebar-title">재난관리연구방법론</div>
+      <div class="sidebar-subtitle">Chapter 16 정밀 학술 분석</div>
+    </div>
+
+    <div class="sidebar-search">
+      <div class="search-input-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="본문 키워드 필터링...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-title">목차 (Table of Contents)</div>
+      <a href="#sec-01" class="nav-item active"><i data-lucide="book-open"></i> 1. 서론 및 이론적 배경</a>
+      <a href="#sec-02" class="nav-item"><i data-lucide="map-pin"></i> 2. 7개 현장 및 Egonet 설계</a>
+      <a href="#sec-03" class="nav-item"><i data-lucide="bar-chart-3"></i> 3. 성별 정신건강 차이 (T16.3–8)</a>
+      <a href="#sec-04" class="nav-item"><i data-lucide="share-2"></i> 4. 개인 네트워크 상관 (T16.9–11)</a>
+      <a href="#sec-05" class="nav-item"><i data-lucide="bookmark"></i> 5. 결론 및 원문 각주 (1~4)</a>
+      <a href="#sec-06" class="nav-item"><i data-lucide="file-text"></i> 6. 박사학위 선행연구 9단계</a>
+      <a href="#sec-07" class="nav-item"><i data-lucide="shield-alert"></i> 7. 현장 적용 KPI 및 Q방법론</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="theme-toggle"><i data-lucide="moon" id="theme-icon"></i> 테마 전환</button>
+      <a href="../index.html" class="action-btn" title="연구 포털로 이동"><i data-lucide="home"></i> 포털</a>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper">
+    <header class="top-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">
+          <a href="../index.html">SNA 교재</a>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span>Chapter 16</span>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span style="color:var(--text-main); font-weight:600;">성별 개인 네트워크와 웰빙</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="chapter15_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.15 동일본</a>
+        <a href="chapter17_subnote.html" class="action-btn"><i data-lucide="arrow-right"></i> 다음: Ch.17 정책 종합</a>
+      </div>
+    </header>
+
+    <div class="content-container">
+      <!-- CHAPTER HERO -->
+      <section class="chapter-hero">
+        <div class="hero-meta-row">
+          <span class="hero-tag tag-chapter">Chapter 16</span>
+          <span class="hero-tag tag-category">멕시코 & 에콰도르 7개 지역</span>
+          <span class="hero-tag tag-academic">성별 개인 네트워크 & 정신건강</span>
+        </div>
+        <h1 class="hero-title-ko">멕시코와 에콰도르의 개인 네트워크와 장기적 성별 재난 후 웰빙</h1>
+        <div class="hero-title-en">Personal Networks and Long-Term Gendered Postdisaster Well-Being in Mexico and Ecuador</div>
+        <div class="author-card">
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Graham A. Tobin, Linda M. Whiteford</strong> (Univ. of South Florida)</span></div>
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Christopher McCarty</strong> (Univ. of Florida)</span></div>
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Arthur D. Murphy</strong> (UNC-Greensboro)</span></div>
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Eric C. Jones</strong> (UTHealth Houston)</span></div>
+          <div class="author-item"><i data-lucide="book"></i><span>Elsevier (2017), pp. 239–252 | DOI: 10.1016/B978-0-12-805196-2.00016-9</span></div>
+        </div>
+      </section>
+
+      <main id="mainContent">
+
+        <!-- SECTION 1 -->
+        <section id="sec-01" class="content-section">
+          <div class="section-header">
+            <div class="section-num">01</div>
+            <h2 class="section-title">서론 및 이론적 배경 (pp. 239–241)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="info"></i> 재난 후 정신건강의 성별 격차와 돌봄 부담</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>여성의 외상후 스트레스(PTSD) 고위험</strong>: 전 세계 31개 재난·화재 연구 리뷰(Tolin &amp; Foa, 2006)에서 여성은 남성보다 PTSD 증상을 보일 가능성이 <strong>2배 이상</strong>(생명 위협 재난 한정 시 <strong>2.5배 이상</strong>) 높음.</li>
+              <li><strong>비서구권에서 두드러지는 격차</strong>: 177개 재난 연구 리뷰(Norris et al., 2002)에서 성별 차이를 검정한 45개 표본 중 <strong>42개 표본</strong>에서 여성의 스트레스가 더 높았으며, 미국·멕시코 비교(Norris et al., 2001)에서 여성의 PTSD 하위척도(침투·회피·각성) 점수가 남성보다 <strong>15~30%</strong> 높음.</li>
+              <li><strong>돌봄 부담과 남성 부재</strong>: 여성은 가족·지역사회 일차 돌봄 제공자이자 지지 제공자이며(Cutter, 1995; Enarson, 2001), 에콰도르(Faas et al., 2014)와 중앙아시아(Halvorson &amp; Hamilton, 2007) 연구에서는 남성의 원거리 노동 부재나 실업이 여성의 돌봄 부담을 더욱 가중시킴.</li>
+              <li><strong>호혜성의 양날의 검 (Double-edged sword of reciprocity)</strong>: 사회적 지지는 보호 요인이자 위험 요인임(Noh &amp; Avison, 1996). 자원이 부족한 여성에게 타인을 도와야 하는 사회적 의무는 정신건강 악화로 이어지며(Kawachi &amp; Berkman, 2001), Faas et al.(2014)은 에콰도르 재정착지에서 여성이 받는 것보다 <strong>더 많은 지지를 제공</strong>함을 확인함.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-02" class="content-section">
+          <div class="section-header">
+            <div class="section-num">02</div>
+            <h2 class="section-title">연구 설계 및 맥락: 7개 현장과 Egonet 측정 (pp. 241–245)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="map-pin"></i> 조사 지역(멕시코 2곳·에콰도르 5곳) 및 층화표본(n = 460)</div>
+            <p>2007~2009년 화산(포포카테페틀, 퉁구라우아) 및 홍수·산사태 피해를 겪은 <strong>7개 커뮤니티</strong>에서 남녀 균등 층화무작위표본으로 <strong>총 460건</strong>(우울 n=460, PTSD n=332)의 심층 인터뷰(45분~2시간)를 실시했습니다. 종속변수는 <strong>CES-D(20문항, 0~40점)</strong>와 <strong>WHO CIDI(17문항, 0~17)</strong>이며 두 척도 간 상관은 $R = 0.483\ (p < .005)$입니다.</p>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-53.png" alt="Table 16.1 Study Sites and Characteristics" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.1 (원문 p. 242)</strong> 멕시코(San Pedro, Ayotzingo) 및 에콰도르(Penipe Viejo, Penipe Nuevo, Pusuca, Pillate, San Juan) 7개 조사 지역 특성.</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-54.png" alt="FIGURE 16.1 Images from the Ecuador and Mexico field sites" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>FIGURE 16.1 (원문 p. 242)</strong> 에콰도르 및 멕시코 현장 조사 지역 사진.</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-55.png" alt="Table 16.2 Sample Sizes for Dependent Variables, by Site" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.2 (원문 p. 244)</strong> 지역별 외상후 스트레스(n=332) 및 우울(n=460) 분석 표본 수.</div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="share-2"></i> 개인 네트워크(Egonet) 3대 독립변수군 (9개 변수)</div>
+            <p style="margin-bottom:0.5rem;">이름 생성기(McCarty, 2002a)로 45명을 나열한 뒤 <strong>25명을 무작위 추출</strong>하여 600쌍의 상호작용을 측정함:</p>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>1. 네트워크 구성 (Composition)</strong>: 가족 비율(<code>% Family</code>), 동성 비율(<code>% Same Gender</code>), 자아와의 평균 연령 차이(<code>Age Difference From Ego</code>).</li>
+              <li><strong>2. 네트워크 지지 (Support)</strong>: 재난·복구 정서적 지지, 과거 물질적 지지, 재난·복구 정보적 지지 제공자 비율.</li>
+              <li><strong>3. 네트워크 구조 (Structure, 자연로그 변환)</strong>: 평균 매개중심성(<code>Avg. Betweenness</code>), 연결 요소 수(<code>Components</code>), 밀도/평균 연결정도(<code>Density or Mean Degree</code>).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-03" class="content-section">
+          <div class="section-header">
+            <div class="section-num">03</div>
+            <h2 class="section-title">성별 정신건강 차이 검정 (Tables 16.3–16.8)</h2>
+          </div>
+
+          <div class="alert-box info">
+            <div class="alert-icon"><i data-lucide="bar-chart-2" style="color:var(--accent-primary);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">핵심 요약: 성별 격차는 '고영향 지역'에서 집중 발현되며 지역별 편차가 큼</strong>
+              • 전체 표본(Table 16.4)에서 여성이 PTSD(8.3 vs 7.4, p=.067)와 우울(11.9 vs 8.7, p=.000) 모두 높음.<br/>
+              • 피해 수준별 비교(Table 16.6)에서 <strong>저영향 지역은 남녀 차이 없음</strong>; <strong>고영향 지역</strong>에서만 PTSD(p&lt;.05)와 우울(p&lt;.005) 모두 여성이 유의하게 높음.<br/>
+              • 효과크기(Table 16.8, 회색 셀): PTSD 3개 지역(San Pedro 0.48, Ayotzingo 0.59, Pillate −0.65), 우울 5개 지역(San Pedro −0.47, Ayotzingo −0.52, Penipe Nuevo −0.54, Pusuca −0.66, Pillate −0.87)에서 실질적 효과 확인(최대 Pillate 우울 $d=-0.87, r^2=0.16$).
+            </div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-56.png" alt="Table 16.3" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.3 (원문 p. 246)</strong> 고수준 스트레스(8개 이상) 및 우울(9점 이상) 경험 남녀 비율(%).</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-57.png" alt="Table 16.4" class="figure-img" style="max-width:680px;" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.4 (원문 p. 247)</strong> 성별 외상후 스트레스 및 우울 척도 평균 차이.</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-58.png" alt="Table 16.5" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.5 (원문 p. 248)</strong> 지역별 남녀 정신건강 증상 수 T-검정 (Ayotzingo·Pillate 양 척도 유의; Penipe Nuevo·Pusuca 재정착지는 우울만 유의).</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-59.png" alt="Table 16.6" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.6 (원문 p. 248)</strong> 피해 수준(저영향 vs 고영향)별 남녀 정신건강 차이.</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-60.png" alt="Table 16.7" class="figure-img" style="max-width:680px;" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.7 (원문 p. 248)</strong> 피해 수준별 성별 효과크기 (Cohen's d 및 r²).</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-61.png" alt="Table 16.8" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.8 (원문 p. 248)</strong> 지역별 성별 효과크기 (회색 음영 셀 = 실질적 효과 크기 가능 영역).</div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-04" class="content-section">
+          <div class="section-header">
+            <div class="section-num">04</div>
+            <h2 class="section-title">개인 네트워크 특성과 정신건강 상관분석 (Tables 16.9–16.11)</h2>
+          </div>
+
+          <h3 class="sub-section-title">1. 네트워크 구성 (Table 16.9) — 가족 비율의 성별 역설과 동성 유대의 보호</h3>
+          <div class="figure-container">
+            <img src="image-62.png" alt="Table 16.9" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.9 (원문 p. 249)</strong> 개인 네트워크 구성과 우울·외상후 스트레스의 상관관계 (Pearson's R).</div>
+          </div>
+          <div class="info-card">
+            <p>• <strong>고영향 지역 여성</strong>: 가족 비율이 높을수록 우울($+0.18^*$)과 PTSD($+0.14^+$)가 높아져 가족 돌봄 부담을 시사함. 반면 <strong>동성 비율(성별 동류성)</strong>은 고영향 지역에서 남성(우울 $-0.15^+$)과 여성(우울 $-0.12^+$, PTSD $-0.16^*$) 모두에게 보호 요인으로 작용함.</p>
+          </div>
+
+          <h3 class="sub-section-title">2. 네트워크 지지 (Table 16.10) — 수혜 지지와 PTSD의 정(+)의 상관</h3>
+          <div class="figure-container">
+            <img src="image-63.png" alt="Table 16.10" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.10 (원문 p. 249)</strong> 개인 네트워크 지지(물질·정보·정서)와 정신건강의 상관관계.</div>
+          </div>
+          <div class="info-card">
+            <p>• 저영향 지역에서는 <strong>남성</strong>(정보 $+0.16^+$, 정서 $+0.43^+$), 고영향 지역에서는 <strong>여성</strong>(물질 $+0.14^+$, 정보 $+0.19^*$, 정서 $+0.20^*$)이 더 많은 지지를 받을수록 PTSD가 높음. 이는 ① 고통이 큰 사람이 더 많은 지지를 받거나, ② 호혜 의무에 따른 사회적 책임 부담이 스트레스를 가중시킬 가능성을 시사함.</p>
+          </div>
+
+          <h3 class="sub-section-title">3. 네트워크 구조 (Table 16.11) — 고밀도 네트워크의 보편적 보호 효과</h3>
+          <div class="figure-container">
+            <img src="image-64.png" alt="Table 16.11" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 16.11 (원문 p. 250)</strong> 개인 네트워크 구조(매개중심성·컴포넌트·밀도)와 정신건강의 상관관계.</div>
+          </div>
+          <div class="alert-box success">
+            <div class="alert-icon"><i data-lucide="shield-check" style="color:var(--accent-emerald);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">고영향 지역에서 '밀도(폐쇄적 네트워크)'는 남녀 모두의 정신건강을 보호함</strong>
+              고영향 지역에서 밀도/평균 연결정도(Density/Mean Degree)는 여성의 우울(−0.17*)·PTSD(−0.15+)와 남성의 PTSD(−0.18+) 모두를 유의하게 낮췄습니다. Kalish &amp; Robins(2006)의 이론에 비추어 볼 때 재난 경험 자체가 취약성 지각을 통해 긴밀한 집단 네트워크를 형성하는 자연적 보호 경향일 수 있습니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-05" class="content-section">
+          <div class="section-header">
+            <div class="section-num">05</div>
+            <h2 class="section-title">결론 및 원문 각주 (pp. 250–252)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="sparkles"></i> 핵심 결론 및 정책 시사점</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>재난 전 정신건강 훈련 및 성별 맞춤 지원</strong>: 남녀의 지지망 작동 방식과 재정착 후 네트워크 재건 과정이 다르므로 성별·맥락 맞춤형 개입이 필수적임.</li>
+              <li><strong>재정착지의 특수성</strong>: 에콰도르 두 재정착지(Penipe Nuevo, Pusuca)에서는 통상 공변하는 PTSD와 우울이 분리되어 여성의 우울만 유의하게 높았으며, 남성의 원거리 일자리 부재가 취약성을 가중시킴.</li>
+            </ul>
+          </div>
+
+          <div class="footnotes-card">
+            <h4 style="color:var(--text-main); margin-bottom:0.75rem; font-size:0.95rem;"><i data-lucide="bookmark"></i> 원문 각주 정밀 해설 (Footnotes 1~4)</h4>
+            <ol>
+              <li>밀파(Milpa) 농업: 옥수수·콩·호박을 공생 혼합 재배하는 메소아메리카 전통 농업.</li>
+              <li>Penipe Viejo와 Penipe Nuevo는 하나의 행정 단위이나 구 시가지와 신설 재정착지를 구분하기 위해 편의상 명명함.</li>
+              <li>CES-D 및 CIDI 척도는 Norris &amp; Murphy의 멕시코 4개 도시 연구(RO1 MH51278)와 동일한 척도임.</li>
+              <li>Cohen(1992) 효과크기 기준: d=0.8(79%, 비겹침 47.4%), d=0.5(69%, 비겹침 33.0%), d=0.2(58%, 비겹침 14.7%), d=0.0(50%, 0%).</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-06" class="content-section">
+          <div class="section-header">
+            <div class="section-num">06</div>
+            <h2 class="section-title">박사학위 논문 선행연구 9단계 종합 정리</h2>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th style="width:70px; text-align:center;">순서</th><th style="width:160px;">단계</th><th>Chapter 16 핵심 내용 매핑</th></tr></thead>
+              <tbody>
+                <tr><td style="text-align:center; font-weight:700;">1</td><td><strong>연구배경</strong></td><td>여성의 PTSD 고위험(2배 이상), 돌봄 부담과 낮은 사회적 지지. 미국 중심을 넘어 중남미(멕시코·에콰도르) 재난·재정착 공동체 검증 필요.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">2</td><td><strong>이론적 개념</strong></td><td>성별 개인 네트워크(구성·지지·구조), 호혜성의 양날의 검(Noh &amp; Avison, 1996), 취약성 지각에 따른 폐쇄적 네트워크 형성(Kalish &amp; Robins, 2006).</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">3</td><td><strong>연구목적</strong></td><td>멕시코·에콰도르 7개 재난 지역에서 성별·피해 수준별 우울·PTSD 차이 및 개인 네트워크 9개 변수의 설명력 검증.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">4</td><td><strong>연구방법</strong></td><td>2007~2009년 7개 지역 층화무작위표본 460명(PTSD 332명). CES-D, WHO CIDI, Egonet(45명 중 25명 추출), T-검정, Cohen's d·r², Pearson's R.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">5</td><td><strong>연구결과</strong></td><td>고영향 지역에서만 여성의 PTSD·우울 유의 상승(Pillate 우울 d=−0.87). 고영향 여성은 가족 비율↑·지지 수혜↑ 시 증상 악화, 밀도·동성 비율↑ 시 보호.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">6</td><td><strong>핵심 발견</strong></td><td>가족 중심망은 고영향 여성에게 돌봄 부담이 될 수 있으나 고밀도·동성 네트워크는 남녀 모두를 보호. 재정착지에서는 여성 우울이 PTSD와 분리되어 급증.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">7</td><td><strong>연구의 한계</strong></td><td>횡단 상관분석으로 인과 방향(양방향성) 미확정, 재난 전후 네트워크 변화 종단 미측정, 일부 지역 PTSD 소표본(San Pedro n=12).</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">8</td><td><strong>이론적 시사점</strong></td><td>사회적 지지의 일방향 보호 가정을 반박하고 성별·피해수준·호혜부담에 따른 다차원적 네트워크 성과 규명.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">9</td><td><strong>후속연구 시사점</strong></td><td>성인지적 재난 심리·네트워크 회복 KPI 설계 및 Q방법론 기반 여성 돌봄제공자·남성 근로자·구호인력 인식 유형화.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec-07" class="content-section">
+          <div class="section-header">
+            <div class="section-num">07</div>
+            <h2 class="section-title">현장 적용 KPI 및 주관성 연구(Q방법론) 확장</h2>
+          </div>
+
+          <div class="mermaid-container">
+            <div class="mermaid">
+flowchart LR
+    P1["1단계: 예방<br/>성별·돌봄 취약가구 DB<br/>재난 전 심리훈련"] --> P2["2단계: 대비<br/>동성·고밀도 자조망 육성<br/>이웃 단위 배치 계획"]
+    P2 --> P3["3단계: 대응<br/>고영향지 72h 심리선별<br/>비호혜적 공적 돌봄 투입"]
+    P3 --> P4["4단계: 복구<br/>재정착지 여성 우울 관리<br/>Q방법론 인식 유형 환류"]
+            </div>
+          </div>
+
+          <h3 class="sub-section-title">현장 맞춤형 KPI (재난구호·소방 고유 70% / 지자체·보건 협업 30%)</h3>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>분류</th><th>단계</th><th>가중치</th><th>핵심 성과지표 (KPI)</th><th>판단 근거 (Ch.16 매핑)</th><th>법적 근거</th></tr></thead>
+              <tbody>
+                <tr><td><strong>고유</strong></td><td>예방</td><td style="text-align:center;">20%</td><td><strong>고위험지 성별·돌봄 취약가구 사전 심리훈련 이수율</strong></td><td>Ch.16 §4 재난 전 정신건강 훈련 필요성</td><td>재난안전법 제25조의2</td></tr>
+                <tr><td><strong>고유</strong></td><td>대비</td><td style="text-align:center;">25%</td><td><strong>임시주거 내 고밀도 이웃·동성 자조그룹 배치률</strong></td><td>Ch.16 Table 16.9(동성)·16.11(고밀도 보호)</td><td>재해구호법 제4·5조</td></tr>
+                <tr><td><strong>고유</strong></td><td>대응</td><td style="text-align:center;">25%</td><td><strong>고영향 피해지 72시간 내 PTSD·우울 조기 선별률</strong></td><td>Ch.16 Table 16.6–16.8(고영향지 격차 발현)</td><td>재해구호법 제4조의2</td></tr>
+                <tr><td><strong>협업</strong></td><td>복구</td><td style="text-align:center;">15%</td><td><strong>여성 돌봄제공자 비호혜적 공적 돌봄·심리 연계율</strong></td><td>Ch.16 Table 16.9(가족비율 +0.18*)·16.10(호혜부담)</td><td>정신건강복지법 제15조의2</td></tr>
+                <tr><td><strong>협업</strong></td><td>복구</td><td style="text-align:center;">15%</td><td><strong>재정착지 남성 장기 부재 가구 네트워크 유지 지원률</strong></td><td>Ch.16 §1.2·§4 남성 출타 부재 및 여성 우울 상승</td><td>재난안전법 제59조</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="users"></i> 주관성 연구(Q방법론) 36개 진술문 및 4대 예상 유형 (상세 목록은 chapter16-subnote.md 참조)</div>
+            <div style="font-size:0.88rem; line-height:1.75;">
+              <strong>유형 1: 성인지적 돌봄 부담·우울 집중 개입형</strong> — 고영향·재정착지 여성의 돌봄 부담과 장기 우울 해소를 최우선시.<br/>
+              <strong>유형 2: 호혜 부담 경감·공적 지지 우선형</strong> — 사적 네트워크의 보답 의무 스트레스를 경감할 비호혜적 공공 지원 강조.<br/>
+              <strong>유형 3: 고밀도·동성 자조망 보호 중시형</strong> — 고밀도 이웃 단위 공동 재정착과 동성 자조모임 육성 강조.<br/>
+              <strong>유형 4: 지역 맥락·생계 통합 회복형</strong> — 지역별 편차와 남성 원거리 근로 부재 등 구조적 생계 맥락 해결 중시.
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER NAV -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <a href="chapter15_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.15 동일본</a>
+          <a href="chapter17_subnote.html" class="action-btn primary"><i data-lucide="arrow-right"></i> 다음: Ch.17 정책 종합</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Enlarged view">
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    let isLight = false;
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      if (isLight) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.setAttribute('data-lucide', 'sun');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    });
+
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileBtn && sidebar) {
+      mobileBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+
+    const sections = document.querySelectorAll('.content-section');
+    const navLinks = document.querySelectorAll('#sidebarNav .nav-item');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.pageYOffset >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#mainContent .info-card, #mainContent .alert-box, #mainContent .table-container').forEach(el => {
+        if (!term) {
+          el.style.display = '';
+        } else {
+          el.style.display = el.innerText.toLowerCase().includes(term) ? '' : 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>재난관리연구방법론 | Chapter 13. 위험 관리, 가축 이전 및 목축 네트워크</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mermaid JS for diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof mermaid !== 'undefined') {
+        try {
+          mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'dark',
+            securityLevel: 'loose',
+            fontFamily: 'Noto Sans KR, Inter, sans-serif',
+            flowchart: {
+              useMaxWidth: false,
+              htmlLabels: true,
+              curve: 'basis'
+            }
+          });
+        } catch(e) {
+          console.warn('Mermaid initialization deferred:', e);
+        }
+      }
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c31;
+      --bg-sidebar: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #26354d;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: #334155;
+      --sidebar-border: #1e293b;
+      --sidebar-width: 320px;
+      --glass-bg: rgba(19, 28, 49, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --accent-primary: #0284c7;
+      --accent-secondary: #6366f1;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-purple: #9333ea;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --border-color: #e2e8f0;
+      --sidebar-border: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 30px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+    /* SIDEBAR */
+    #sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--sidebar-border);
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--sidebar-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 100%);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .sidebar-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .sidebar-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .sidebar-search { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--sidebar-border); }
+    .search-input-wrapper { position: relative; display: flex; align-items: center; }
+    .search-input-wrapper i { position: absolute; left: 0.75rem; color: var(--text-dim); pointer-events: none; width: 16px; height: 16px; }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem 0.45rem 2.2rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition);
+    }
+    .search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 1rem 0.75rem; }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+      margin-bottom: 0.15rem;
+    }
+    .nav-item:hover { color: var(--text-main); background-color: var(--bg-card); transform: translateX(3px); }
+    .nav-item.active {
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+      font-weight: 600;
+      border-left: 3px solid var(--accent-primary);
+    }
+    .nav-item i { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .theme-toggle-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-primary); }
+
+    /* MAIN CONTENT */
+    #main-wrapper { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+    .breadcrumb a { color: var(--accent-primary); text-decoration: none; }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .action-btn:hover { border-color: var(--accent-primary); background: var(--bg-card-hover); color: var(--accent-primary); }
+    .action-btn.primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; }
+    .action-btn.primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+
+    .progress-bar-container { position: fixed; top: 0; left: var(--sidebar-width); right: 0; height: 3px; background: transparent; z-index: 101; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); transition: width 0.1s ease; }
+
+    .content-container { max-width: 1080px; margin: 0 auto; padding: 3rem 2.5rem 6rem; width: 100%; }
+
+    /* Hero Section */
+    .chapter-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .chapter-hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .chapter-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .hero-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tag-chapter { background: rgba(56, 189, 248, 0.15); color: var(--accent-primary); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-category { background: rgba(129, 140, 248, 0.15); color: var(--accent-secondary); border: 1px solid rgba(129, 140, 248, 0.3); }
+    .tag-academic { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .hero-title-ko { font-family: 'Outfit', 'Noto Sans KR', sans-serif; font-size: 2.1rem; font-weight: 800; color: var(--text-main); line-height: 1.35; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero-title-en { font-family: 'Inter', sans-serif; font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.75rem; font-weight: 400; }
+
+    .author-card { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; }
+    .author-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); }
+    .author-item strong { color: var(--text-main); }
+
+    /* Section Styling */
+    .content-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border-color); }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem; font-weight: 800; color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); box-shadow: 0 2px 6px rgba(56, 189, 248, 0.3);
+    }
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .sub-section-title { font-size: 1.2rem; font-weight: 700; color: var(--accent-primary); margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .sub-section-title::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent-primary); border-radius: 2px; }
+
+    /* Card Panels */
+    .info-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .info-card:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: var(--shadow-md); }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+
+    /* Alerts */
+    .alert-box { border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-left: 4px solid; background: var(--bg-card); display: flex; gap: 1rem; align-items: flex-start; }
+    .alert-box.info { border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.08); }
+    .alert-box.success { border-color: var(--accent-emerald); background: rgba(52, 211, 153, 0.08); }
+    .alert-box.warning { border-color: var(--accent-amber); background: rgba(251, 191, 36, 0.08); }
+    .alert-box.danger { border-color: var(--accent-rose); background: rgba(251, 113, 133, 0.08); }
+    .alert-icon { flex-shrink: 0; margin-top: 0.2rem; }
+    .alert-content { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
+    .alert-content strong.alert-title { display: block; margin-bottom: 0.35rem; font-size: 0.98rem; }
+
+    /* Equation Box */
+    .equation-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-secondary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tables */
+    .table-container { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    th { background: rgba(56, 189, 248, 0.1); color: var(--accent-primary); font-weight: 700; padding: 0.85rem 1rem; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-main); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .highlight-cell { background: rgba(56, 189, 248, 0.08); font-weight: 600; color: var(--accent-primary); }
+
+    /* Figures & Images */
+    .figure-container { margin: 2rem 0; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+    .figure-img { max-width: 100%; height: auto; border-radius: var(--radius-sm); cursor: zoom-in; transition: var(--transition); box-shadow: 0 4px 12px rgba(0,0,0,0.25); background: #ffffff; }
+    .figure-img:hover { transform: scale(1.01); }
+    .figure-caption { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    .figure-caption strong { color: var(--text-main); }
+
+    /* Mermaid diagrams */
+    .mermaid-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; overflow-x: auto; text-align: center; }
+
+    /* Footnotes */
+    .footnotes-card { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted); }
+    .footnotes-card ol { padding-left: 1.5rem; }
+    .footnotes-card li { margin-bottom: 0.5rem; line-height: 1.6; }
+
+    /* Modal for Image Zoom */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; cursor: zoom-out; }
+    .modal img { max-width: 90vw; max-height: 90vh; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); border: 1px solid var(--border-color); background: #ffffff; }
+
+    /* Search Highlight */
+    mark.search-hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main-wrapper { margin-left: 0; }
+      .progress-bar-container { left: 0; }
+      .mobile-menu-btn { display: inline-flex !important; }
+    }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); cursor: pointer; padding: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-badge"><i data-lucide="network"></i> SNA Academic Sub-Note</div>
+      <div class="sidebar-title">재난관리연구방법론</div>
+      <div class="sidebar-subtitle">Chapter 13 정밀 학술 분석</div>
+    </div>
+
+    <div class="sidebar-search">
+      <div class="search-input-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="본문 키워드 필터링...">
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-title">목차 (Table of Contents)</div>
+      <a href="#sec-01" class="nav-item active"><i data-lucide="compass"></i> 1. 서론 및 인간 경력 이론</a>
+      <a href="#sec-02" class="nav-item"><i data-lucide="map-pin"></i> 2. 3개 풀베 공동체 (T13.1)</a>
+      <a href="#sec-03" class="nav-item"><i data-lucide="bar-chart-3"></i> 3. 가축 이전·10년 추적 (T13.2–3)</a>
+      <a href="#sec-04" class="nav-item"><i data-lucide="layers"></i> 4. 논의 및 전체론적 결론</a>
+      <a href="#sec-05" class="nav-item"><i data-lucide="file-text"></i> 5. 박사학위 선행연구 9단계</a>
+      <a href="#sec-06" class="nav-item"><i data-lucide="shield-alert"></i> 6. 현장 적용 KPI 및 Q방법론</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="theme-toggle"><i data-lucide="moon" id="theme-icon"></i> 테마 전환</button>
+      <a href="../index.html" class="action-btn" title="연구 포털로 이동"><i data-lucide="home"></i> 포털</a>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper">
+    <header class="top-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">
+          <a href="../index.html">SNA 교재</a>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span>Chapter 13</span>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+          <span style="color:var(--text-main); font-weight:600;">위험 관리와 목축 네트워크</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="chapter12_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.12 ABC 화재</a>
+        <a href="chapter14_subnote.html" class="action-btn"><i data-lucide="arrow-right"></i> 다음: Ch.14 피지 사적 이전</a>
+      </div>
+    </header>
+
+    <div class="content-container">
+      <!-- CHAPTER HERO -->
+      <section class="chapter-hero">
+        <div class="hero-meta-row">
+          <span class="hero-tag tag-chapter">Chapter 13</span>
+          <span class="hero-tag tag-category">카메룬 극북부 풀베 목축민</span>
+          <span class="hero-tag tag-academic">가축 이전 · 생존 임계치 · 인간 경력</span>
+        </div>
+        <h1 class="hero-title-ko">위험 관리, 가축 이전 및 목축 네트워크</h1>
+        <div class="hero-title-en">Risk Management, Livestock Transfers, and Pastoral Networks</div>
+        <div class="author-card">
+          <div class="author-item"><i data-lucide="user"></i><span><strong>Mark Moritz</strong> (The Ohio State University)</span></div>
+          <div class="author-item"><i data-lucide="book"></i><span>Elsevier (2015), pp. 193–207 | 2000–2001 &amp; 2010 10년 종단 추적</span></div>
+        </div>
+      </section>
+
+      <main id="mainContent">
+
+        <!-- SECTION 1 -->
+        <section id="sec-01" class="content-section">
+          <div class="section-header">
+            <div class="section-num">01</div>
+            <h2 class="section-title">서론 및 이론적 배경: 위험 관리 대 인간 경력 (pp. 193–196)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="compass"></i> 가축 이전의 역설과 Goldschmidt의 '인간 경력(Human Career)'</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong>기존 통념의 한계</strong>: 아프리카 목축 사회의 가축 이전(livestock transfers)은 재난·위험 관리의 사회적 보험으로 여겨졌으나, 실증 연구들은 빈곤 가구의 장기 가축 떼 재건에 실패함을 보고함.</li>
+              <li><strong>핵심 이론 틀</strong>: 가축 이전은 단순한 공리적 보험이 아니라 <strong>총체적 사회적 사실(total social facts)</strong>이며, 목축민이 공동체 가치 속에서 사회적 명성(prestige)을 추구하는 <strong>'인간 경력(Human Career, Goldschmidt, 1990)'</strong>의 전략적 선택임.</li>
+              <li><strong>생존 임계치(Viability Threshold)</strong>: 일정 규모 이상의 부유 가구는 자연 번식으로 위험을 완충하지만, 임계치 미만의 빈곤 가구는 <strong>처분권(right of disposal)</strong> 없이 <strong>용익권(usufruct rights)</strong>만 이전받으므로 장기적으로 자립하지 못하고 탈락함.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-02" class="content-section">
+          <div class="section-header">
+            <div class="section-num">02</div>
+            <h2 class="section-title">카메룬 극북부 3개 풀베 공동체 설계 (Table 13.1)</h2>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-73.png" alt="Table 13.1 Characteristics of the Three Communities" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 13.1 (원문 p. 197)</strong> 카메룬 극북부 3개 풀베 공동체 특성 (2000–2001): 도시 근교 WB(6가구, 642두), 농목 복합 WL(16가구, 306두), 이동 목축 WE(8가구 중 6가구 상세분석, 789두).</div>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-03" class="content-section">
+          <div class="section-header">
+            <div class="section-num">03</div>
+            <h2 class="section-title">가축 이전 유형 및 10년 종단 추적 결과 (Tables 13.2–13.3)</h2>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-74.png" alt="Table 13.2 Number of Livestock Transfers by Category" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 13.2 (원문 p. 200)</strong> 3개 공동체 유형별 가축 이전 두수 (총 1,261두: 장기 위탁 80%[1,013두], 상호 대여 13%[170두], 증여 4%[51두], 단기 대여 2%[27두]; χ² = 170.76, df = 6, p &lt; .0001).</div>
+          </div>
+
+          <div class="figure-container">
+            <img src="image-75.png" alt="Table 13.3 Transfers Received, Herd Size, and Consumers per Household" class="figure-img" onclick="openModal(this.src)">
+            <div class="figure-caption"><strong>Table 13.3 (원문 p. 202)</strong> 가구별 수혜 이전·보유 규모·TLU/ACE 및 10년 후(2010년) 소멸 가구(<code>+</code> 표시: WL5+, WL16+, WE2+, WE6+, WE1+).</div>
+          </div>
+
+          <div class="alert-box warning">
+            <div class="alert-icon"><i data-lucide="alert-triangle" style="color:var(--accent-amber);"></i></div>
+            <div class="alert-content">
+              <strong class="alert-title">10년 추적의 핵심 반전: 대규모 위탁을 받은 빈곤 가구 4곳이 끝내 소멸함</strong>
+              2000–2001년 당시 대규모 장기 위탁·대여로 단기 생계(TLU/ACE)를 유지했던 <code>WL5+</code>, <code>WE2+</code>, <code>WE6+</code>, <code>WE1+</code> 가구가 10년 뒤 모두 가축 떼를 상실했습니다. 이는 <strong>시스템 전체의 회복력(resilience)과 개별 빈곤 가구의 존속이 분리</strong>될 수 있음을 보여줍니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-04" class="content-section">
+          <div class="section-header">
+            <div class="section-num">04</div>
+            <h2 class="section-title">논의 및 결론: 제도 중첩과 전체론적 접근 (pp. 204–207)</h2>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="layers"></i> 3대 핵심 논의</div>
+            <ul style="padding-left:1.25rem; line-height:1.8;">
+              <li><strong><em>Nannganaaye</em>와 방목 위탁의 중첩</strong>: 문헌의 이분법과 달리 두 제도는 형태·기능이 중첩되며, 방목 계약 가구가 상호 대여망에서 배제되지 않고 후원-피후원(patron–client) 관계로 작동함. 단, 양쪽 모두 처분권이 아닌 <strong>용익권 중심</strong>임.</li>
+              <li><strong>부유 목축민의 전략적 선택</strong>: 지도자 지위보다 <strong>부(wealth)</strong>가 핵심이었으며, 부유 가구는 자신의 가축 축적과 인간 경력을 저해하지 않는 선에서 빈곤 가구를 지원하고 실질적 교환은 부유층끼리 수행함.</li>
+              <li><strong>전체론적(Holistic) 접근</strong>: 물질적 가축 이전만 떼어내어 보면 한계가 드러나므로, 문화 공동체 내 개인의 사회적 관계 전반을 포괄해 재난 적응을 연구해야 함.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-05" class="content-section">
+          <div class="section-header">
+            <div class="section-num">05</div>
+            <h2 class="section-title">박사학위 논문 선행연구 9단계 종합 정리</h2>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th style="width:70px; text-align:center;">순서</th><th style="width:160px;">단계</th><th>Chapter 13 핵심 내용 매핑</th></tr></thead>
+              <tbody>
+                <tr><td style="text-align:center; font-weight:700;">1</td><td><strong>연구배경</strong></td><td>목축 사회 가축 이전의 사회적 보험 통념과 빈곤 가구 장기 재건 실패라는 실증 모순 해명 필요.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">2</td><td><strong>이론적 개념</strong></td><td>총체적 사회적 사실, 생존 임계치, 용익권 대 처분권, 인간 경력(Goldschmidt), 다차원적 네트워크 성과·평가.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">3</td><td><strong>연구목적</strong></td><td>카메룬 극북부 3개 풀베 공동체의 가축 이전 네트워크와 10년 존속 결과를 통해 위험 관리의 작동 범위와 동기 규명.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">4</td><td><strong>연구방법</strong></td><td>3개 공동체 28개 목축 가구(1,261두 이전) 2000–2001년 전수 조사 + 2010년 10년 종단 추적, χ² 검정 및 TLU/ACE 분석.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">5</td><td><strong>연구결과</strong></td><td>장기 위탁 80%(1,013두), 상호 대여 13%(χ²=170.76, p&lt;.0001). 10년 후 소멸 5가구 중 4가구가 대규모 위탁 수혜 가구.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">6</td><td><strong>핵심 발견</strong></td><td>용익권 중심 이전은 단기 생계만 완충할 뿐 임계치 돌파에 실패하며, 부유 행위자는 인간 경력(가축 축적·명성)에 따라 전략적 선택.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">7</td><td><strong>연구의 한계</strong></td><td>28개 목축 가구 소표본 민족지 설계로 통계적 일반화 제약, 비물질적 관계망의 정량 데이터 부재.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">8</td><td><strong>이론적 시사점</strong></td><td>시스템 회복력과 개별 취약 가구 탈락의 분리 평가 필요성, 공리적 보험을 넘어선 인간 경력·의미구성 관점 정립.</td></tr>
+                <tr><td style="text-align:center; font-weight:700;">9</td><td><strong>후속연구 시사점</strong></td><td>다층 전체론적 네트워크 분석 및 처분권(자본) 기반 농축산 재난 복구 KPI·Q방법론 실증 모델 확장.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-06" class="content-section">
+          <div class="section-header">
+            <div class="section-num">06</div>
+            <h2 class="section-title">현장 적용 KPI 및 주관성 연구(Q방법론) 확장</h2>
+          </div>
+
+          <div class="mermaid-container">
+            <div class="mermaid">
+flowchart LR
+    P1["1단계: 예방<br/>생존 임계치 사전 진단<br/>입지별 상부상조 지도화"] --> P2["2단계: 대비<br/>표준 위탁계약 보급<br/>권리·의무 명문화"]
+    P2 --> P3["3단계: 대응<br/>7일 내 긴급 생계완충<br/>선도-영세 상생 매칭"]
+    P3 --> P4["4단계: 복구<br/>처분권 기반 자본재건<br/>5~10년 개별 존속 추적"]
+            </div>
+          </div>
+
+          <h3 class="sub-section-title">현장 맞춤형 KPI (농축산재난팀 고유 70% / 농·축협 협업 30%)</h3>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>분류</th><th>단계</th><th>가중치</th><th>핵심 성과지표 (KPI)</th><th>판단 근거 (Ch.13 매핑)</th><th>법적 근거</th></tr></thead>
+              <tbody>
+                <tr><td><strong>고유</strong></td><td>예방</td><td style="text-align:center;">15%</td><td><strong>농가별 생존 임계치 미만 영세 농가 사전 진단 DB 구축률</strong></td><td>Ch.13 Tables 13.1 &amp; 13.3 (TLU/ACE 임계치)</td><td>농어업재해대책법 제4조</td></tr>
+                <tr><td><strong>협업</strong></td><td>예방</td><td style="text-align:center;">10%</td><td><strong>입지 유형별(도시근교·농복합·전업) 상부상조 네트워크 지도화율</strong></td><td>Ch.13 Tables 13.1–13.2 (χ²=170.76, p&lt;.0001)</td><td>재난안전법 제66조</td></tr>
+                <tr><td><strong>고유</strong></td><td>대비</td><td style="text-align:center;">15%</td><td><strong>가축·장비 위탁 표준계약(용익권·재건조건 명문화) 보급률</strong></td><td>Ch.13 §5 (용익권 편중·제도 중첩 교훈)</td><td>농어업재해대책법 제5조</td></tr>
+                <tr><td><strong>고유</strong></td><td>대응</td><td style="text-align:center;">20%</td><td><strong>피해 영세 농가 7일 이내 긴급 생계안정비 지급 완료율</strong></td><td>Ch.13 Table 13.3 (단기 생계 완충 기능)</td><td>가축전염병 예방법 제49조</td></tr>
+                <tr><td><strong>협업</strong></td><td>대응</td><td style="text-align:center;">10%</td><td><strong>선도-영세 농가 간 공정 상생 위탁 매칭 건수</strong></td><td>Ch.13 §5 (Human Career·명성 인센티브)</td><td>농어업재해대책법 제4조</td></tr>
+                <tr><td><strong>고유</strong></td><td>복구</td><td style="text-align:center;">20%</td><td><strong>처분권(완전 소유권) 기반 생산자본 재건·임계치 돌파 비율</strong></td><td>Ch.13 Table 13.3 (+ 소멸 5가구 교훈)</td><td>가축전염병 예방법 제48조</td></tr>
+                <tr><td><strong>협업</strong></td><td>복구</td><td style="text-align:center;">10%</td><td><strong>시스템·개별 분리 평가 기반 피해 농가 3~10년 존속률</strong></td><td>Ch.13 §5 (시스템 회복력 vs 개별 탈락)</td><td>재난안전법 제66조</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-card">
+            <div class="card-title"><i data-lucide="users"></i> 주관성 연구(Q방법론) 36개 진술문 및 4대 예상 유형 (상세는 chapter13-subnote.md 참조)</div>
+            <div style="font-size:0.88rem; line-height:1.75;">
+              <strong>유형 1: 자본 재건·임계치 돌파 중시형</strong> — 단기 생계비보다 처분권 기반 입식·자본 축적 지원 최우선.<br/>
+              <strong>유형 2: 공동체 도덕경제·상생 파트너십형</strong> — 선도 농가의 명성·인간 경력 동기를 공적 인센티브로 전환.<br/>
+              <strong>유형 3: 개별 농가 장기 존속 감시형</strong> — 시스템 회복력 착시를 경계하고 5~10년 개별 농가 탈락 방지 강조.<br/>
+              <strong>유형 4: 입지 맞춤형·다층 네트워크 지원형</strong> — 도시근교·농복합·전업 지역별 구조 차이에 맞춘 차등 지원 요구.
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER NAV -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <a href="chapter12_subnote.html" class="action-btn"><i data-lucide="arrow-left"></i> 이전: Ch.12 ABC 화재</a>
+          <a href="chapter14_subnote.html" class="action-btn primary"><i data-lucide="arrow-right"></i> 다음: Ch.14 피지 사적 이전</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Enlarged view">
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    let isLight = false;
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      if (isLight) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.setAttribute('data-lucide', 'sun');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    });
+
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileBtn && sidebar) {
+      mobileBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = src;
+      modal.style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+
+    const sections = document.querySelectorAll('.content-section');
+    const navLinks = document.querySelectorAll('#sidebarNav .nav-item');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.pageYOffset >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#mainContent .info-card, #mainContent .alert-box, #mainContent .table-container').forEach(el => {
+        if (!term) {
+          el.style.display = '';
+        } else {
+          el.style.display = el.innerText.toLowerCase().includes(term) ? '' : 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
